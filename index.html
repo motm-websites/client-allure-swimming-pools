@@ -1,0 +1,2836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<style>img,svg,video{max-width:100%;height:auto;display:block}</style>
+<meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Allure Swimming Pools — Premium Swimming Pool Design & Construction</title>
+  <meta name="description" content="Allure Swimming Pools designs and builds customised residential, commercial, and hospitality swimming pools — from infinity pools and rooftop pools to full renovations. Request a free consultation today.">
+  <meta property="og:title" content="Allure Swimming Pools — Premium Swimming Pool Design & Construction">
+  <meta property="og:description" content="Allure Swimming Pools designs and builds customised residential, commercial, and hospitality swimming pools. Request a free consultation today.">
+  <meta property="og:type" content="website">
+  <!-- DEPLOY STEP: replace the two placeholders below with the live absolute URL -->
+  <meta property="og:url" content="https://YOUR_LIVE_DOMAIN/">
+  <meta property="og:image" content="https://YOUR_LIVE_DOMAIN/assets/hero-pool-vision.jpg">
+  <meta name="theme-color" content="#123b5d">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* =========================================================
+       TOKENS
+    ========================================================= */
+    :root {
+      --brand-bg: #ffffff;
+      --brand-fg: #111111;
+      --brand-accent: #123b5d;
+      --brand-accent-2: #35b8c4;
+      --brand-accent-hover: #0e2e49;
+      --brand-muted: rgba(18,59,93,0.08);
+      --brand-border: rgba(18,59,93,0.14);
+      --brand-panel: #f4f7fa;
+      --brand-panel-alt: #eaf3fb;
+      --text-secondary: #4a5568;
+      --text-tertiary: #718096;
+
+      --font-display: 'Space Grotesk', system-ui, sans-serif;
+      --font-body: 'Inter', system-ui, sans-serif;
+
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 20px;
+      --radius-xl: 32px;
+
+      --shadow-sm: 0 1px 3px rgba(18,59,93,0.08), 0 1px 2px rgba(18,59,93,0.04);
+      --shadow-md: 0 4px 16px rgba(18,59,93,0.10), 0 2px 6px rgba(18,59,93,0.06);
+      --shadow-lg: 0 12px 40px rgba(18,59,93,0.13), 0 4px 12px rgba(18,59,93,0.07);
+
+      --max-w: 1200px;
+      --section-py: 100px;
+      --section-py-sm: 64px;
+    }
+
+    /* =========================================================
+       RESET & BASE
+    ========================================================= */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+      font-size: 16px;
+    }
+
+    body {
+      background: var(--brand-bg);
+      color: var(--brand-fg);
+      font-family: var(--font-body);
+      line-height: 1.65;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+      opacity: 0;
+      animation: pageIn 0.5s var(--ease-out) 0.05s forwards;
+    }
+
+    @keyframes pageIn { to { opacity: 1; } }
+
+    img, svg, video { max-width: 100%; height: auto; display: block; }
+
+    a { color: inherit; text-decoration: none; }
+
+    ul, ol { list-style: none; }
+
+    button { cursor: pointer; border: none; background: none; font: inherit; }
+
+    /* =========================================================
+       TYPOGRAPHY SCALE
+    ========================================================= */
+    h1, h2, h3, h4, h5 {
+      font-family: var(--font-display);
+      line-height: 1.18;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--brand-fg);
+    }
+
+    h1 { font-size: clamp(2.2rem, 4.5vw, 3.75rem); }
+    h2 { font-size: clamp(1.75rem, 3vw, 2.75rem); }
+    h3 { font-size: clamp(1.2rem, 2vw, 1.5rem); }
+    h4 { font-size: 1.1rem; font-weight: 600; }
+
+    p { font-size: 1rem; color: var(--text-secondary); max-width: 68ch; }
+
+    /* =========================================================
+       LAYOUT UTILITIES
+    ========================================================= */
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin-inline: auto;
+      padding-inline: clamp(20px, 5vw, 60px);
+    }
+
+    .section-label {
+      display: inline-block;
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--brand-accent);
+      background: var(--brand-muted);
+      padding: 5px 14px;
+      border-radius: 100px;
+      margin-bottom: 20px;
+    }
+
+    .section-heading-block {
+      max-width: 760px;
+      margin-bottom: 56px;
+    }
+
+    .section-heading-block h2 {
+      margin-bottom: 16px;
+    }
+
+    .section-heading-block p {
+      font-size: 1.08rem;
+      line-height: 1.72;
+    }
+
+    /* =========================================================
+       BUTTONS
+    ========================================================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.95rem;
+      border-radius: var(--radius-sm);
+      padding: 14px 28px;
+      transition: background 0.22s var(--ease-out), color 0.22s var(--ease-out), transform 0.18s var(--ease-out), box-shadow 0.22s var(--ease-out);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--brand-accent);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(18,59,93,0.22);
+    }
+
+    .btn-primary:hover {
+      background: var(--brand-accent-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(18,59,93,0.28);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--brand-accent);
+      border: 2px solid var(--brand-accent);
+    }
+
+    .btn-outline:hover {
+      background: var(--brand-accent);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      border: 1.5px solid rgba(255,255,255,0.35);
+      backdrop-filter: blur(8px);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255,255,255,0.24);
+      transform: translateY(-1px);
+    }
+
+    @media (pointer: coarse) {
+      .btn { min-height: 44px; }
+    }
+
+    /* =========================================================
+       SKIP LINK
+    ========================================================= */
+    .skip-link {
+      position: absolute;
+      top: -100%;
+      left: 20px;
+      background: var(--brand-accent);
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+      font-weight: 600;
+      z-index: 10000;
+      transition: top 0.2s;
+    }
+
+    .skip-link:focus { top: 0; }
+
+    /* =========================================================
+       MAIN CONTENT SPACING (clears shared fixed header)
+    ========================================================= */
+    main {
+      padding-top: 80px;
+    }
+
+    /* =========================================================
+       INDUSTRIES MARQUEE
+    ========================================================= */
+    .marquee-band {
+      background: var(--brand-accent);
+      overflow: hidden;
+      padding: 14px 0;
+      position: relative;
+    }
+
+    .marquee-track {
+      display: flex;
+      gap: 0;
+      width: max-content;
+      animation: marqueeScroll 38s linear infinite;
+    }
+
+    @keyframes marqueeScroll {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    .marquee-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 32px;
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.88);
+      white-space: nowrap;
+    }
+
+    .marquee-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--brand-accent-2);
+      flex-shrink: 0;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .marquee-track { animation: none; }
+    }
+
+    /* =========================================================
+       HERO
+    ========================================================= */
+    .page-hero {
+      position: relative;
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background: var(--brand-accent);
+    }
+
+    .page-hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('assets/hero-pool-vision.jpg');
+      background-size: cover;
+      background-position: center 40%;
+      will-change: transform;
+    }
+
+    .page-hero-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        105deg,
+        rgba(18,59,93,0.82) 0%,
+        rgba(18,59,93,0.60) 45%,
+        rgba(18,59,93,0.28) 100%
+      );
+    }
+
+    .page-hero-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      padding: clamp(60px, 10vh, 120px) 0;
+    }
+
+    .page-hero-inner {
+      max-width: 680px;
+    }
+
+    .page-hero-kicker {
+      display: inline-block;
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--brand-accent-2);
+      margin-bottom: 24px;
+    }
+
+    .page-hero-inner h1 {
+      color: #fff;
+      margin-bottom: 24px;
+      text-shadow: 0 2px 20px rgba(0,0,0,0.25);
+    }
+
+    .page-hero-inner h1 .accent-word {
+      color: var(--brand-accent-2);
+    }
+
+    .page-hero-inner .hero-lede {
+      color: rgba(255,255,255,0.86);
+      font-size: 1.08rem;
+      line-height: 1.72;
+      max-width: 62ch;
+      margin-bottom: 36px;
+    }
+
+    .page-hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .hero-scroll-cue {
+      position: absolute;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: rgba(255,255,255,0.55);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      z-index: 2;
+      animation: scrollBounce 2.2s var(--ease-in-out) infinite;
+    }
+
+    .hero-scroll-cue svg { width: 20px; height: 20px; }
+
+    @keyframes scrollBounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); opacity: 0.55; }
+      50% { transform: translateX(-50%) translateY(6px); opacity: 0.85; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-scroll-cue { animation: none; }
+    }
+
+    @media (max-width: 640px) {
+      .page-hero { min-height: 100svh; }
+      .hero-scroll-cue { display: none; }
+    }
+
+    /* =========================================================
+       WHO WE SERVE
+    ========================================================= */
+    #who-we-serve {
+      padding: var(--section-py) 0;
+      background: var(--brand-panel);
+    }
+
+    .audience-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .audience-card {
+      background: var(--brand-bg);
+      border-radius: var(--radius-md);
+      padding: 32px 28px;
+      border: 1px solid var(--brand-border);
+      box-shadow: var(--shadow-sm);
+      transition: box-shadow 0.24s var(--ease-out), transform 0.24s var(--ease-out);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .audience-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--brand-accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.32s var(--ease-out);
+    }
+
+    .audience-card:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-3px);
+    }
+
+    .audience-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .audience-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-sm);
+      background: var(--brand-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .audience-icon svg {
+      width: 22px;
+      height: 22px;
+      color: var(--brand-accent);
+    }
+
+    .audience-card h3 {
+      margin-bottom: 10px;
+      font-size: 1.1rem;
+    }
+
+    .audience-card p {
+      font-size: 0.93rem;
+      line-height: 1.65;
+      max-width: none;
+    }
+
+    .audience-image-wrapper {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      margin-bottom: 48px;
+      aspect-ratio: 16/7;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .audience-image-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s var(--ease-out);
+    }
+
+    .audience-image-wrapper:hover img {
+      transform: scale(1.03);
+    }
+
+    /* =========================================================
+       SERVICES OVERVIEW
+    ========================================================= */
+    #services-overview {
+      padding: var(--section-py) 0;
+      background: var(--brand-bg);
+    }
+
+    .services-overview-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .services-overview-image {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      aspect-ratio: 4/3;
+      box-shadow: var(--shadow-lg);
+      position: sticky;
+      top: 100px;
+    }
+
+    .services-overview-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s var(--ease-out);
+    }
+
+    .services-overview-image:hover img {
+      transform: scale(1.03);
+    }
+
+    .services-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      border: 1px solid var(--brand-border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .service-item {
+      background: var(--brand-bg);
+      padding: 24px 28px;
+      border-bottom: 1px solid var(--brand-border);
+      transition: background 0.2s var(--ease-out);
+      display: grid;
+      grid-template-columns: 32px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .service-item:last-child { border-bottom: none; }
+
+    .service-item:hover { background: var(--brand-panel); }
+
+    .service-num {
+      font-family: var(--font-display);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--brand-accent);
+      padding-top: 3px;
+      opacity: 0.6;
+    }
+
+    .service-item h4 {
+      font-size: 0.98rem;
+      margin-bottom: 6px;
+    }
+
+    .service-item p {
+      font-size: 0.88rem;
+      max-width: none;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 860px) {
+      .services-overview-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .services-overview-image {
+        position: static;
+        aspect-ratio: 16/7;
+      }
+    }
+
+    /* =========================================================
+       POOL TYPES
+    ========================================================= */
+    #pool-types {
+      padding: var(--section-py) 0;
+      background: var(--brand-panel);
+    }
+
+    .pool-types-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .pool-types-grid .pool-type-featured {
+      grid-column: span 2;
+    }
+
+    .pool-type-card {
+      background: var(--brand-bg);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--brand-border);
+      box-shadow: var(--shadow-sm);
+      transition: box-shadow 0.24s var(--ease-out), transform 0.24s var(--ease-out);
+    }
+
+    .pool-type-card:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-3px);
+    }
+
+    .pool-type-card-img {
+      aspect-ratio: 16/9;
+      overflow: hidden;
+    }
+
+    .pool-type-card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s var(--ease-out);
+    }
+
+    .pool-type-card:hover .pool-type-card-img img {
+      transform: scale(1.05);
+    }
+
+    .pool-type-card-body {
+      padding: 28px;
+    }
+
+    .pool-type-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--brand-accent);
+      background: var(--brand-muted);
+      padding: 3px 10px;
+      border-radius: 100px;
+      margin-bottom: 12px;
+    }
+
+    .pool-type-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 10px;
+    }
+
+    .pool-type-card p {
+      font-size: 0.93rem;
+      max-width: none;
+      line-height: 1.65;
+    }
+
+    .pool-type-featured .pool-type-card-img {
+      aspect-ratio: 21/8;
+    }
+
+    @media (max-width: 720px) {
+      .pool-types-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .pool-types-grid .pool-type-featured {
+        grid-column: span 1;
+      }
+    }
+
+    /* =========================================================
+       CONSTRUCTION PROCESS
+    ========================================================= */
+    #construction-process {
+      padding: var(--section-py) 0;
+      background: var(--brand-fg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #construction-process::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url('assets/pool-construction-site.jpg') center/cover no-repeat;
+      opacity: 0.08;
+      pointer-events: none;
+    }
+
+    #construction-process .section-label {
+      color: var(--brand-accent-2);
+      background: rgba(53,184,196,0.14);
+    }
+
+    #construction-process .section-heading-block h2 {
+      color: #fff;
+    }
+
+    #construction-process .section-heading-block p {
+      color: rgba(255,255,255,0.68);
+    }
+
+    .process-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      position: relative;
+    }
+
+    .process-steps::before {
+      content: '';
+      position: absolute;
+      left: 28px;
+      top: 28px;
+      bottom: 28px;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--brand-accent-2), rgba(53,184,196,0.1));
+    }
+
+    .process-step {
+      display: grid;
+      grid-template-columns: 60px 1fr;
+      gap: 24px;
+      padding: 28px 0;
+      position: relative;
+    }
+
+    .process-step + .process-step {
+      border-top: 1px solid rgba(255,255,255,0.07);
+    }
+
+    .step-number {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: var(--brand-accent);
+      border: 2px solid var(--brand-accent-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1rem;
+      color: #fff;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 1;
+      transition: background 0.22s, transform 0.22s;
+    }
+
+    .process-step:hover .step-number {
+      background: var(--brand-accent-2);
+      transform: scale(1.08);
+    }
+
+    .step-content h3 {
+      color: #fff;
+      font-size: 1.08rem;
+      margin-bottom: 8px;
+      padding-top: 16px;
+    }
+
+    .step-content p {
+      color: rgba(255,255,255,0.65);
+      font-size: 0.93rem;
+      max-width: none;
+      line-height: 1.65;
+    }
+
+    @media (max-width: 540px) {
+      .process-steps::before { left: 22px; }
+      .process-step { grid-template-columns: 46px 1fr; gap: 16px; }
+      .step-number { width: 46px; height: 46px; font-size: 0.85rem; }
+    }
+
+    /* =========================================================
+       COST FACTORS
+    ========================================================= */
+    #cost-factors {
+      padding: var(--section-py) 0;
+      background: var(--brand-bg);
+    }
+
+    .cost-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+
+    .cost-intro p + p {
+      margin-top: 16px;
+    }
+
+    .cost-intro .btn {
+      margin-top: 36px;
+    }
+
+    .cost-factors-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .cost-factor-item {
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+      padding: 20px 22px;
+      background: var(--brand-panel);
+      border-radius: var(--radius-sm);
+      border-left: 3px solid var(--brand-accent);
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .cost-factor-item:hover {
+      background: var(--brand-panel-alt);
+      transform: translateX(4px);
+    }
+
+    .cost-factor-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      background: var(--brand-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .cost-factor-icon svg {
+      width: 18px;
+      height: 18px;
+      color: var(--brand-accent);
+    }
+
+    .cost-factor-text h4 {
+      font-size: 0.95rem;
+      margin-bottom: 4px;
+    }
+
+    .cost-factor-text p {
+      font-size: 0.88rem;
+      max-width: none;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 860px) {
+      .cost-layout { grid-template-columns: 1fr; gap: 40px; }
+    }
+
+    /* =========================================================
+       WATERPROOFING (split band)
+    ========================================================= */
+    #waterproofing {
+      padding: var(--section-py) 0;
+      background: var(--brand-panel);
+    }
+
+    .split-band {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: stretch;
+    }
+
+    .split-image-col {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      min-height: 100%;
+    }
+
+    .split-image-col img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .split-content-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .split-content-col .section-label { margin-bottom: 16px; }
+    .split-content-col h2 { margin-bottom: 20px; }
+    .split-content-col p + p { margin-top: 16px; }
+
+    .split-content-col .detail-list {
+      margin-top: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .detail-check-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .check-icon {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--brand-accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .check-icon svg {
+      width: 12px;
+      height: 12px;
+      color: #fff;
+    }
+
+    .detail-check-item p {
+      font-size: 0.93rem;
+      max-width: none;
+    }
+
+    @media (max-width: 860px) {
+      .split-band { grid-template-columns: 1fr; gap: 36px; }
+      .split-image-col { min-height: 300px; aspect-ratio: 16/9; }
+    }
+
+    /* =========================================================
+       FILTRATION (split band reversed)
+    ========================================================= */
+    #filtration-systems {
+      padding: var(--section-py) 0;
+      background: var(--brand-bg);
+    }
+
+    .split-band-reverse {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .split-band-reverse .split-image-col {
+      order: 2;
+    }
+
+    .split-band-reverse .split-content-col {
+      order: 1;
+    }
+
+    @media (max-width: 860px) {
+      .split-band-reverse .split-image-col { order: 0; }
+      .split-band-reverse .split-content-col { order: 0; }
+    }
+
+    /* =========================================================
+       RENOVATION
+    ========================================================= */
+    #renovation {
+      padding: var(--section-py) 0;
+      background: var(--brand-panel);
+    }
+
+    .renovation-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: stretch;
+    }
+
+    .renovation-content h2 { margin-bottom: 20px; }
+    .renovation-content p + p { margin-top: 16px; }
+    .renovation-content .btn { margin-top: 32px; }
+
+    .renovation-image {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      min-height: 100%;
+    }
+
+    .renovation-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    @media (max-width: 860px) {
+      .renovation-layout { grid-template-columns: 1fr; gap: 36px; }
+      .renovation-image { aspect-ratio: 16/9; min-height: unset; }
+    }
+
+    /* =========================================================
+       MAINTENANCE
+    ========================================================= */
+    #maintenance {
+      padding: var(--section-py) 0;
+      background: var(--brand-bg);
+    }
+
+    .maintenance-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 60px;
+      align-items: start;
+    }
+
+    .maintenance-sticky {
+      position: sticky;
+      top: 100px;
+    }
+
+    .maintenance-sticky h2 { margin-bottom: 20px; }
+
+    .maintenance-tasks {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .maintenance-task {
+      background: var(--brand-panel);
+      border-radius: var(--radius-sm);
+      padding: 20px;
+      border: 1px solid var(--brand-border);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .maintenance-task:hover {
+      border-color: var(--brand-accent);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .maintenance-task h4 {
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+      color: var(--brand-accent);
+    }
+
+    .maintenance-task p {
+      font-size: 0.85rem;
+      max-width: none;
+      line-height: 1.55;
+    }
+
+    @media (max-width: 860px) {
+      .maintenance-layout { grid-template-columns: 1fr; gap: 36px; }
+      .maintenance-sticky { position: static; }
+    }
+
+    @media (max-width: 540px) {
+      .maintenance-tasks { grid-template-columns: 1fr; }
+    }
+
+    /* =========================================================
+       WHY ALLURE
+    ========================================================= */
+    #why-allure {
+      padding: var(--section-py) 0;
+      background: var(--brand-panel);
+      position: relative;
+    }
+
+    .why-allure-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+
+    .why-allure-image {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      aspect-ratio: 4/3;
+      position: sticky;
+      top: 100px;
+    }
+
+    .why-allure-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s var(--ease-out);
+    }
+
+    .why-allure-image:hover img { transform: scale(1.03); }
+
+    .why-allure-content h2 { margin-bottom: 16px; }
+    .why-allure-content > p { margin-bottom: 36px; }
+
+    .differentiators-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .differentiator-item {
+      display: grid;
+      grid-template-columns: 46px 1fr;
+      gap: 18px;
+      align-items: flex-start;
+      padding: 22px;
+      background: var(--brand-bg);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--brand-border);
+      box-shadow: var(--shadow-sm);
+      transition: box-shadow 0.22s, transform 0.22s;
+    }
+
+    .differentiator-item:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+
+    .diff-num {
+      width: 46px;
+      height: 46px;
+      border-radius: var(--radius-sm);
+      background: var(--brand-accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .diff-text h4 {
+      margin-bottom: 6px;
+      font-size: 1rem;
+    }
+
+    .diff-text p {
+      font-size: 0.9rem;
+      max-width: none;
+      line-height: 1.65;
+    }
+
+    @media (max-width: 860px) {
+      .why-allure-layout { grid-template-columns: 1fr; gap: 36px; }
+      .why-allure-image { position: static; aspect-ratio: 16/9; }
+    }
+
+    /* =========================================================
+       CTA BAND
+    ========================================================= */
+    #design-gallery-cta {
+      padding: 100px 0;
+      background: var(--brand-accent);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #design-gallery-cta::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 70% at 70% 50%, rgba(53,184,196,0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .cta-band-inner {
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cta-band-inner h2 {
+      color: #fff;
+      margin-bottom: 20px;
+      font-size: clamp(2rem, 3.5vw, 3rem);
+    }
+
+    .cta-band-inner p {
+      color: rgba(255,255,255,0.75);
+      max-width: 62ch;
+      margin-inline: auto;
+      font-size: 1.08rem;
+      margin-bottom: 36px;
+    }
+
+    .cta-band-inner .cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      justify-content: center;
+    }
+
+    /* =========================================================
+       ENQUIRY FORM
+    ========================================================= */
+    #enquiry-form {
+      padding: var(--section-py) 0;
+      background: var(--brand-panel);
+    }
+
+    .form-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+
+    .form-intro h2 { margin-bottom: 16px; }
+
+    .form-intro > p {
+      font-size: 1rem;
+      line-height: 1.72;
+      max-width: 56ch;
+    }
+
+    .form-intro > p + p { margin-top: 14px; }
+
+    .form-info-list {
+      margin-top: 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .form-info-item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      padding: 16px 18px;
+      background: var(--brand-bg);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--brand-border);
+    }
+
+    .form-info-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-sm);
+      background: var(--brand-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .form-info-icon svg {
+      width: 16px;
+      height: 16px;
+      color: var(--brand-accent);
+    }
+
+    .form-info-text h4 {
+      font-size: 0.88rem;
+      margin-bottom: 3px;
+    }
+
+    .form-info-text p {
+      font-size: 0.83rem;
+      max-width: none;
+      line-height: 1.5;
+    }
+
+    .contact-form-wrap {
+      background: var(--brand-bg);
+      border-radius: var(--radius-lg);
+      padding: 40px 36px;
+      border: 1px solid var(--brand-border);
+      box-shadow: var(--shadow-md);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+
+    .field-group.full { grid-column: span 2; }
+
+    .field-group label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--brand-fg);
+      letter-spacing: 0.01em;
+    }
+
+    .field-group input,
+    .field-group textarea,
+    .field-group select {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1.5px solid var(--brand-border);
+      border-radius: var(--radius-sm);
+      background: var(--brand-panel);
+      color: var(--brand-fg);
+      font-family: var(--font-body);
+      font-size: 0.93rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+      appearance: none;
+    }
+
+    .field-group input:focus,
+    .field-group textarea:focus,
+    .field-group select:focus {
+      border-color: var(--brand-accent);
+      box-shadow: 0 0 0 3px rgba(18,59,93,0.1);
+      background: var(--brand-bg);
+    }
+
+    .field-group textarea {
+      resize: vertical;
+      min-height: 110px;
+    }
+
+    .form-submit-row {
+      margin-top: 8px;
+    }
+
+    .form-submit-row .btn {
+      width: 100%;
+      justify-content: center;
+      padding: 16px;
+      font-size: 1rem;
+    }
+
+    #form-status {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-weight: 500;
+      display: none;
+    }
+
+    #form-status.success {
+      background: rgba(53,184,196,0.1);
+      color: #0e7a82;
+      border: 1px solid rgba(53,184,196,0.3);
+      display: block;
+    }
+
+    #form-status.error {
+      background: rgba(220,38,38,0.08);
+      color: #c0392b;
+      border: 1px solid rgba(220,38,38,0.2);
+      display: block;
+    }
+
+    .contact-details-block {
+      margin-top: 32px;
+      padding: 22px 24px;
+      background: var(--brand-panel);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--brand-border);
+    }
+
+    .contact-details-block h4 {
+      font-size: 0.88rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--brand-accent);
+      margin-bottom: 12px;
+    }
+
+    .contact-detail-line {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .contact-detail-line a {
+      color: var(--brand-accent);
+      transition: color 0.2s;
+    }
+
+    .contact-detail-line a:hover { color: var(--brand-accent-2); }
+
+    @media (max-width: 860px) {
+      .form-layout { grid-template-columns: 1fr; gap: 40px; }
+      .contact-form-wrap { padding: 28px 20px; }
+    }
+
+    @media (max-width: 540px) {
+      .form-row { grid-template-columns: 1fr; }
+      .field-group.full { grid-column: span 1; }
+    }
+
+    /* =========================================================
+       SECTION ENTRANCE ANIMATIONS
+    ========================================================= */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.65s var(--ease-out), transform 0.65s var(--ease-out);
+    }
+
+    .reveal.in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+    .reveal-delay-5 { transition-delay: 0.5s; }
+
+    .reveal.in.reveal-delay-1,
+    .reveal.in.reveal-delay-2,
+    .reveal.in.reveal-delay-3,
+    .reveal.in.reveal-delay-4,
+    .reveal.in.reveal-delay-5 {
+      transition-delay: 0s;
+    }
+
+    /* =========================================================
+       FOCUS STYLES
+    ========================================================= */
+    :focus-visible {
+      outline: 2.5px solid var(--brand-accent);
+      outline-offset: 3px;
+      border-radius: 3px;
+    }
+
+    /* =========================================================
+       REDUCED MOTION
+    ========================================================= */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        transition-delay: 0ms !important;
+      }
+
+      body { animation: none; opacity: 1; }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+<style id="split-band-fix">.split-band{align-items:stretch}.split-image-col img{height:100%;object-fit:cover}</style>
+</head>
+<body>
+<!-- lpb-header:start — edit partials/header.html, not this block -->
+<nav id="nav">
+  <style>
+    #nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: transparent;
+      transition: background 0.4s ease, box-shadow 0.4s ease, backdrop-filter 0.4s ease;
+    }
+    #nav.scrolled {
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 1px 0 rgba(18,59,93,0.10), 0 4px 24px rgba(18,59,93,0.07);
+    }
+    #nav .nav-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+    #nav .nav-logo {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+      text-decoration: none;
+      color: var(--brand-fg, #111111);
+      font-family: var(--font-display, 'Space Grotesk', system-ui, sans-serif);
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    #nav .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      flex: 1;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    #nav .nav-links li {
+      position: relative;
+    }
+    #nav .nav-links a {
+      display: block;
+      padding: 0.35rem 0.7rem;
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--brand-fg, #111111);
+      text-decoration: none;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      opacity: 0.75;
+      transition: opacity 0.2s ease, color 0.2s ease;
+    }
+    #nav .nav-links a:hover,
+    #nav .nav-links a.active {
+      opacity: 1;
+      color: var(--brand-accent, #123b5d);
+    }
+    #nav .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.55rem 1.3rem;
+      background: var(--brand-accent, #123b5d);
+      color: #ffffff;
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      text-decoration: none;
+      border-radius: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    #nav .nav-cta:hover {
+      background: var(--brand-accent-2, #35b8c4);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 16px rgba(53,184,196,0.3);
+    }
+    #nav .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
+      width: 40px;
+      height: 40px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      flex-shrink: 0;
+    }
+    #nav .nav-hamburger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--brand-fg, #111111);
+      border-radius: 2px;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+    #nav .nav-hamburger.open span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+    #nav .nav-hamburger.open span:nth-child(2) {
+      opacity: 0;
+    }
+    #nav .nav-hamburger.open span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+    #nav .nav-mobile-panel {
+      display: none;
+      position: fixed;
+      top: 68px;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(255,255,255,0.98);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      z-index: 999;
+      overflow-y: auto;
+      padding: 1.5rem 2rem 3rem;
+      flex-direction: column;
+      gap: 0;
+      transform: translateY(-8px);
+      opacity: 0;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+      pointer-events: none;
+    }
+    #nav .nav-mobile-panel.open {
+      display: flex;
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+    #nav .nav-mobile-panel a {
+      display: block;
+      padding: 0.9rem 0;
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--brand-fg, #111111);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(18,59,93,0.08);
+      transition: color 0.2s ease, padding-left 0.2s ease;
+    }
+    #nav .nav-mobile-panel a:hover {
+      color: var(--brand-accent, #123b5d);
+      padding-left: 0.5rem;
+    }
+    #nav .nav-mobile-panel .nav-mobile-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2rem;
+      padding: 0.85rem 2rem;
+      background: var(--brand-accent, #123b5d);
+      color: #ffffff;
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 8px;
+      border-bottom: none;
+      text-align: center;
+      transition: background 0.2s ease;
+    }
+    #nav .nav-mobile-panel .nav-mobile-cta:hover {
+      background: var(--brand-accent-2, #35b8c4);
+      padding-left: 2rem;
+    }
+    @media (max-width: 1100px) {
+      #nav .nav-links {
+        gap: 0;
+      }
+      #nav .nav-links a {
+        padding: 0.35rem 0.5rem;
+        font-size: 0.74rem;
+      }
+    }
+    @media (max-width: 900px) {
+      #nav .nav-links,
+      #nav .nav-cta {
+        display: none;
+      }
+      #nav .nav-hamburger {
+        display: flex;
+      }
+    }
+  </style>
+
+  <div class="nav-inner">
+    <a href="/" class="nav-logo" aria-label="Allure Kitchen Sinks home">
+      <img src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/allure-swimming-pools.png" alt="Allure Swimming Pools logo" style="max-height:40px;width:auto;object-fit:contain;display:block" loading="lazy">
+    </a>
+
+    <ul class="nav-links" role="list">
+      <li><a href="#who-we-serve">Who We Serve</a></li>
+      <li><a href="#services-overview">Our Services</a></li>
+      <li><a href="#pool-types">Pool Types</a></li>
+      <li><a href="#construction-process">Construction Process</a></li>
+      <li><a href="#cost-factors">Cost Factors</a></li>
+      <li><a href="#waterproofing">Waterproofing</a></li>
+      <li><a href="#filtration-systems">Filtration</a></li>
+      <li><a href="#renovation">Renovation</a></li>
+      <li><a href="#maintenance">Maintenance</a></li>
+      <li><a href="#why-allure">Why Allure</a></li>
+      <li><a href="#design-gallery-cta">Explore Designs</a></li>
+    </ul>
+
+    <a href="#enquiry-form" class="nav-cta">Get a Quote</a>
+
+    <button class="nav-hamburger" aria-label="Toggle navigation menu" aria-expanded="false" id="nav-hamburger-btn">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+
+  <div class="nav-mobile-panel" id="nav-mobile-panel" role="dialog" aria-label="Mobile navigation">
+    <a href="#who-we-serve">Who We Serve</a>
+    <a href="#services-overview">Our Services</a>
+    <a href="#pool-types">Pool Types</a>
+    <a href="#construction-process">Construction Process</a>
+    <a href="#cost-factors">Cost Factors</a>
+    <a href="#waterproofing">Waterproofing</a>
+    <a href="#filtration-systems">Filtration</a>
+    <a href="#renovation">Renovation</a>
+    <a href="#maintenance">Maintenance</a>
+    <a href="#why-allure">Why Allure</a>
+    <a href="#design-gallery-cta">Explore Designs</a>
+    <a href="#enquiry-form" class="nav-mobile-cta">Get a Quote</a>
+  </div>
+
+  <script>
+    (function () {
+      try {
+        var nav = document.getElementById('nav');
+        var hamburgerBtn = document.getElementById('nav-hamburger-btn');
+        var mobilePanel = document.getElementById('nav-mobile-panel');
+        var mobileOpen = false;
+
+        // Scroll-based nav background
+        function onNavScroll() {
+          if (window.scrollY > 24) {
+            nav.classList.add('scrolled');
+          } else {
+            nav.classList.remove('scrolled');
+          }
+        }
+        window.addEventListener('scroll', onNavScroll, { passive: true });
+        onNavScroll();
+
+        // Hamburger toggle
+        if (hamburgerBtn && mobilePanel) {
+          hamburgerBtn.addEventListener('click', function () {
+            mobileOpen = !mobileOpen;
+            hamburgerBtn.classList.toggle('open', mobileOpen);
+            hamburgerBtn.setAttribute('aria-expanded', mobileOpen ? 'true' : 'false');
+            mobilePanel.classList.toggle('open', mobileOpen);
+          });
+
+          // Close on mobile link click
+          var mobileLinks = mobilePanel.querySelectorAll('a');
+          mobileLinks.forEach(function (link) {
+            link.addEventListener('click', function () {
+              mobileOpen = false;
+              hamburgerBtn.classList.remove('open');
+              hamburgerBtn.setAttribute('aria-expanded', 'false');
+              mobilePanel.classList.remove('open');
+            });
+          });
+        }
+
+        // Active state by scroll position
+        var navLinks = document.querySelectorAll('#nav .nav-links a');
+        var sections = [];
+        navLinks.forEach(function (link) {
+          var href = link.getAttribute('href');
+          if (href && href.startsWith('#')) {
+            var el = document.querySelector(href);
+            if (el) sections.push({ link: link, el: el });
+          }
+        });
+
+        function updateActive() {
+          var scrollY = window.scrollY + 100;
+          var current = null;
+          sections.forEach(function (s) {
+            if (s.el.offsetTop <= scrollY) current = s;
+          });
+          navLinks.forEach(function (l) { l.classList.remove('active'); });
+          if (current) current.link.classList.add('active');
+        }
+
+        if (sections.length > 0) {
+          window.addEventListener('scroll', updateActive, { passive: true });
+          updateActive();
+        }
+
+        // Smooth scroll for all anchor links in nav
+        document.querySelectorAll('#nav a[href^="#"]').forEach(function (a) {
+          a.addEventListener('click', function (e) {
+            var target = document.querySelector(a.getAttribute('href'));
+            if (target) {
+              e.preventDefault();
+              target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+          });
+        });
+      } catch (e) {}
+    })();
+  </script>
+</nav>
+<!-- lpb-header:end -->
+<a href="#main" class="skip-link">Skip to main content</a>
+
+  <main id="main" tabindex="-1">
+
+    <!-- =========================================================
+         HERO
+    ========================================================= -->
+    <section class="page-hero" aria-label="Hero">
+      <div class="page-hero-bg" role="presentation" aria-hidden="true"></div>
+      <div class="page-hero-scrim" aria-hidden="true"></div>
+      <div class="page-hero-content">
+        <div class="container">
+          <div class="page-hero-inner">
+            <span class="page-hero-kicker">Premium Pool Design &amp; Construction</span>
+            <h1>Swimming Pools Designed Around <span class="accent-word">Your Vision</span></h1>
+            <p class="hero-lede">
+              Allure Swimming Pools delivers premium, customised swimming pool design and construction for homeowners, hotels, resorts, clubs, and commercial developers. Every pool we plan is shaped by your available space, your property's requirements, and how you intend to use it — now and for years to come.
+            </p>
+            <div class="page-hero-actions">
+              <a href="#enquiry-form" class="btn btn-primary">Request a Free Consultation</a>
+              <a href="#services-overview" class="btn btn-ghost">Our Services</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-scroll-cue" aria-hidden="true">
+        <span>Scroll</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 5v14M5 12l7 7 7-7"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         INDUSTRIES MARQUEE
+    ========================================================= -->
+    <div class="marquee-band" aria-hidden="true">
+      <div class="marquee-track">
+        <!-- First set -->
+        <span class="marquee-item"><span class="marquee-dot"></span>Residential Pools</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Commercial Pools</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Infinity Pools</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Rooftop &amp; Terrace Pools</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Custom Pool Design</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Waterproofing</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Filtration Systems</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Pool Renovation</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Long-Term Maintenance</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Hotels &amp; Resorts</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Clubs &amp; Hospitality</span>
+        <!-- Duplicate for seamless loop -->
+        <span class="marquee-item"><span class="marquee-dot"></span>Residential Pools</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Commercial Pools</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Infinity Pools</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Rooftop &amp; Terrace Pools</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Custom Pool Design</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Waterproofing</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Filtration Systems</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Pool Renovation</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Long-Term Maintenance</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Hotels &amp; Resorts</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Clubs &amp; Hospitality</span>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         WHO WE SERVE
+    ========================================================= -->
+    <section id="who-we-serve" aria-labelledby="wws-heading">
+      <div class="container">
+        <div class="audience-image-wrapper reveal">
+          <img src="assets/properties-collage.jpg" alt="Resort hotel pool terrace with architectural lines and warm golden hour lighting" width="1200" height="525" loading="lazy">
+        </div>
+
+        <div class="section-heading-block reveal">
+          <span class="section-label">Who We Serve</span>
+          <h2 id="wws-heading">Built for Every Property Type</h2>
+          <p>Allure Swimming Pools works with a wide range of clients — from private homeowners adding a pool to their residence, to commercial developers planning large-scale aquatic facilities. If you are at the planning stage, the renovation stage, or simply exploring what is possible for your property, we can help.</p>
+        </div>
+
+        <div class="audience-grid">
+          <div class="audience-card reveal reveal-delay-1">
+            <div class="audience-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            </div>
+            <h3>Homeowners</h3>
+            <p>Planning a pool for your home — whether a compact plunge pool, a lap pool, or a family swimming pool — we design around your garden, your lifestyle, and your budget reality.</p>
+          </div>
+          <div class="audience-card reveal reveal-delay-2">
+            <div class="audience-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg>
+            </div>
+            <h3>Villa and Farmhouse Owners</h3>
+            <p>Villa and farmhouse properties often offer the space and setting for more ambitious pool designs. We work with the landscape and architecture of your property to create something that fits naturally and looks exceptional.</p>
+          </div>
+          <div class="audience-card reveal reveal-delay-3">
+            <div class="audience-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20h20M4 20V10l8-7 8 7v10"/><path d="M10 20v-6h4v6"/></svg>
+            </div>
+            <h3>Hotels and Resorts</h3>
+            <p>Guest experience depends on how well your facilities are designed and maintained. We plan hotel and resort pools with capacity, aesthetics, water quality, and long-term upkeep in mind.</p>
+          </div>
+          <div class="audience-card reveal reveal-delay-4">
+            <div class="audience-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+            </div>
+            <h3>Clubs and Hospitality Businesses</h3>
+            <p>Clubs need pools that perform reliably under frequent use. We design commercial pools that meet the functional demands of high-traffic environments without compromising on finish or presentation.</p>
+          </div>
+          <div class="audience-card reveal reveal-delay-5">
+            <div class="audience-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
+            </div>
+            <h3>Commercial Property Developers</h3>
+            <p>If you are incorporating a swimming pool into a residential development, mixed-use property, or commercial project, we provide design and construction services that integrate with your broader project specifications.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SERVICES OVERVIEW
+    ========================================================= -->
+    <section id="services-overview" aria-labelledby="svc-heading">
+      <div class="container">
+        <div class="section-heading-block reveal">
+          <span class="section-label">Our Services</span>
+          <h2 id="svc-heading">Our Services, End to End</h2>
+          <p>From the first design conversation to long-term maintenance, Allure Swimming Pools covers every stage of your pool project. We offer a complete range of design, construction, and care services for residential and commercial properties.</p>
+        </div>
+
+        <div class="services-overview-layout">
+          <div class="services-overview-image reveal">
+            <img src="assets/infinity-pool-horizon.jpg" alt="Infinity pool at hillside villa with water edge merging into the horizon at golden hour" width="900" height="675" loading="lazy">
+          </div>
+
+          <div class="services-list reveal reveal-delay-2">
+            <div class="service-item">
+              <span class="service-num">01</span>
+              <div>
+                <h4>Residential Swimming Pool Design &amp; Construction</h4>
+                <p>Custom-planned pools for homes, designed to suit your outdoor space, your preferences, and how your household will use the pool day to day.</p>
+              </div>
+            </div>
+            <div class="service-item">
+              <span class="service-num">02</span>
+              <div>
+                <h4>Commercial Swimming Pool Design &amp; Construction</h4>
+                <p>Pool design and construction for hotels, resorts, clubs, and developers — planned to handle commercial use and present well to guests and members.</p>
+              </div>
+            </div>
+            <div class="service-item">
+              <span class="service-num">03</span>
+              <div>
+                <h4>Custom Swimming Pool Design</h4>
+                <p>When your property or vision does not fit a standard shape, our custom design process plans a pool that works precisely for your site and intentions.</p>
+              </div>
+            </div>
+            <div class="service-item">
+              <span class="service-num">04</span>
+              <div>
+                <h4>Infinity Swimming Pools</h4>
+                <p>Carefully engineered infinity pools with overflow channels and recirculation systems, creating the striking visual effect where water appears to merge with the horizon.</p>
+              </div>
+            </div>
+            <div class="service-item">
+              <span class="service-num">05</span>
+              <div>
+                <h4>Rooftop &amp; Terrace Swimming Pools</h4>
+                <p>Rooftop and terrace pool construction requiring additional structural assessment and waterproofing precision, planned with both the visual result and building integrity in mind.</p>
+              </div>
+            </div>
+            <div class="service-item">
+              <span class="service-num">06</span>
+              <div>
+                <h4>Waterproofing &amp; Structural Planning</h4>
+                <p>Treated as a core part of every construction project, not an afterthought — proper waterproofing determines the longevity of the pool and the safety of the surrounding structure.</p>
+              </div>
+            </div>
+            <div class="service-item">
+              <span class="service-num">07</span>
+              <div>
+                <h4>Filtration &amp; Circulation Systems</h4>
+                <p>Systems planned and installed for the pool's size, usage, and water volume — because water clarity and hygiene depend on well-designed filtration and circulation.</p>
+              </div>
+            </div>
+            <div class="service-item">
+              <span class="service-num">08</span>
+              <div>
+                <h4>Renovation &amp; Upgradation</h4>
+                <p>Resurfacing, retiling, waterproofing repairs, or equipment upgrades for existing pools — assessed individually and brought back to a high standard.</p>
+              </div>
+            </div>
+            <div class="service-item">
+              <span class="service-num">09</span>
+              <div>
+                <h4>Maintenance &amp; Long-Term Care</h4>
+                <p>Regular maintenance keeping your pool clean, chemically balanced, and mechanically sound — for pool owners who want it looked after properly without managing it themselves.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         POOL TYPES
+    ========================================================= -->
+    <section id="pool-types" aria-labelledby="pt-heading">
+      <div class="container">
+        <div class="section-heading-block reveal">
+          <span class="section-label">Pool Types</span>
+          <h2 id="pt-heading">Understanding Swimming Pool Types</h2>
+          <p>Choosing the right type of pool for your property depends on your available space, the purpose the pool will serve, your property's structural characteristics, and the kind of experience you want to create.</p>
+        </div>
+
+        <div class="pool-types-grid">
+          <div class="pool-type-card pool-type-featured reveal">
+            <div class="pool-type-card-img">
+              <img src="assets/infinity-pool-horizon.jpg" alt="Dramatic infinity pool with water edge merging into the landscape horizon at golden hour" width="1200" height="457" loading="lazy">
+            </div>
+            <div class="pool-type-card-body">
+              <span class="pool-type-tag">Featured</span>
+              <h3>Infinity Pools</h3>
+              <p>An infinity pool — sometimes called a vanishing-edge or zero-edge pool — is designed so that one or more edges appear to extend to the horizon, creating the visual impression that the water has no boundary. These pools are particularly effective on properties with elevated views: hillside homes, rooftop terraces, or resort settings overlooking water or landscape. The engineering behind an infinity pool includes a catch basin, return pumps, and a precisely calculated overflow system.</p>
+            </div>
+          </div>
+
+          <div class="pool-type-card reveal reveal-delay-1">
+            <div class="pool-type-card-img">
+              <img src="assets/residential-pool-garden.jpg" alt="Modern rectangular residential swimming pool with wooden deck and tropical garden landscaping" width="900" height="675" loading="lazy">
+            </div>
+            <div class="pool-type-card-body">
+              <span class="pool-type-tag">Residential</span>
+              <h3>Residential Swimming Pools</h3>
+              <p>Residential pools are designed for private home use — typically for leisure, fitness, or family recreation. These pools vary widely in shape, size, and finish, and are planned around the home's outdoor space and the owner's preferences. Options range from smaller plunge pools and lap pools to larger family pools with decorative finishes and water features.</p>
+            </div>
+          </div>
+
+          <div class="pool-type-card reveal reveal-delay-2">
+            <div class="pool-type-card-img">
+              <img src="assets/rooftop-terrace-pool.jpg" alt="Rooftop swimming pool on modern building with city skyline view and glass barriers" width="900" height="675" loading="lazy">
+            </div>
+            <div class="pool-type-card-body">
+              <span class="pool-type-tag">Rooftop &amp; Terrace</span>
+              <h3>Rooftop and Terrace Pools</h3>
+              <p>Installing a swimming pool on a rooftop or elevated terrace is a specialised undertaking. The structure beneath the pool must be assessed for load-bearing capacity, and the waterproofing between the pool and the building must be planned with extreme care. When done well, a rooftop pool transforms an underused space into a defining feature of the property.</p>
+            </div>
+          </div>
+
+          <div class="pool-type-card reveal reveal-delay-1">
+            <div class="pool-type-card-body" style="padding: 28px 28px 28px 28px;">
+              <span class="pool-type-tag">Commercial</span>
+              <h3>Commercial Swimming Pools</h3>
+              <p>Commercial pools serve hotels, resorts, clubs, and other hospitality or multi-use properties. They are designed with higher usage capacity, durability, and water quality management in mind. The design must balance visual appeal — particularly important for guest-facing properties — with the practical demands of frequent use and maintenance.</p>
+            </div>
+          </div>
+
+          <div class="pool-type-card reveal reveal-delay-2">
+            <div class="pool-type-card-body" style="padding: 28px 28px 28px 28px;">
+              <span class="pool-type-tag">Custom</span>
+              <h3>Custom Swimming Pools</h3>
+              <p>Some properties — and some clients — require a pool design that does not follow a standard template. Custom pools are designed from scratch based on your site's dimensions, the architecture of your property, and the specific experience you want to create. This might include unusual shapes, integrated water features, special finishing materials, or multi-zone pool layouts.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CONSTRUCTION PROCESS
+    ========================================================= -->
+    <section id="construction-process" aria-labelledby="cp-heading">
+      <div class="container" style="position:relative;z-index:1;">
+        <div class="section-heading-block reveal">
+          <span class="section-label">Construction Process</span>
+          <h2 id="cp-heading">How We Build Your Pool</h2>
+          <p style="color:rgba(255,255,255,0.68);">Swimming pool construction is a multi-stage process, and understanding each stage helps you plan your project with realistic expectations. We keep you informed at every step — from the first site visit through to the day your pool is ready to use.</p>
+        </div>
+
+        <div class="process-steps">
+          <div class="process-step reveal">
+            <div class="step-number" aria-hidden="true">01</div>
+            <div class="step-content">
+              <h3>Initial Consultation and Site Assessment</h3>
+              <p>We begin by understanding your vision, the type of pool you have in mind, and the specifics of your property. This includes a site assessment to evaluate the available space, ground conditions, access for construction, and any structural factors relevant to your chosen pool type.</p>
+            </div>
+          </div>
+          <div class="process-step reveal reveal-delay-1">
+            <div class="step-number" aria-hidden="true">02</div>
+            <div class="step-content">
+              <h3>Design and Planning</h3>
+              <p>Using the information gathered from your consultation and site assessment, we develop a pool design tailored to your property and preferences. This covers the pool's shape, dimensions, depth, materials, finish options, and the placement of filtration and circulation equipment. We review the design with you before construction begins.</p>
+            </div>
+          </div>
+          <div class="process-step reveal reveal-delay-2">
+            <div class="step-number" aria-hidden="true">03</div>
+            <div class="step-content">
+              <h3>Structural Construction</h3>
+              <p>Construction begins with excavation (where applicable), followed by the structural build — typically reinforced concrete or gunite, depending on the pool type and site requirements. This stage establishes the shell, the walls, and the foundation that everything else depends on.</p>
+            </div>
+          </div>
+          <div class="process-step reveal reveal-delay-3">
+            <div class="step-number" aria-hidden="true">04</div>
+            <div class="step-content">
+              <h3>Waterproofing and Structural Protection</h3>
+              <p>Before any finishing work is applied, the pool structure is waterproofed thoroughly. This is one of the most critical stages in the entire build — proper waterproofing prevents water loss through the structure, protects surrounding surfaces and materials, and determines how long the pool performs without remedial work.</p>
+            </div>
+          </div>
+          <div class="process-step reveal reveal-delay-4">
+            <div class="step-number" aria-hidden="true">05</div>
+            <div class="step-content">
+              <h3>Filtration and Circulation System Installation</h3>
+              <p>The filtration, circulation, and any additional water management systems are planned and installed at this stage. This includes pumps, filters, pipework, and any heating or sanitation equipment specified during the design phase. The system is sized and configured based on the pool's volume and intended use.</p>
+            </div>
+          </div>
+          <div class="process-step reveal reveal-delay-5">
+            <div class="step-number" aria-hidden="true">06</div>
+            <div class="step-content">
+              <h3>Finishing and Handover</h3>
+              <p>The final stage covers all interior and exterior finishing — tiling, plastering, coping, decking, and any additional features. Once the pool is filled, water chemistry is balanced and the filtration system is tested. We walk you through the pool's operation and care requirements before handover.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         COST FACTORS
+    ========================================================= -->
+    <section id="cost-factors" aria-labelledby="cf-heading">
+      <div class="container">
+        <div class="cost-layout">
+          <div class="cost-intro reveal">
+            <span class="section-label">Cost Factors</span>
+            <h2 id="cf-heading">What Affects the Cost of a Swimming Pool?</h2>
+            <p>One of the most common concerns for anyone planning a swimming pool is cost — specifically, why it can be difficult to get a clear number without a detailed project scope. The reality is that pool construction costs vary significantly depending on a combination of factors, and understanding those factors helps you plan more effectively.</p>
+            <p>There is no universal price for a swimming pool. A compact residential pool in a straightforward site will cost considerably less than a rooftop infinity pool in a commercial development. The variables across this page are the main ones that influence where your project sits on that range.</p>
+            <a href="#enquiry-form" class="btn btn-primary">Request a Construction Estimate</a>
+          </div>
+
+          <div class="cost-factors-grid reveal reveal-delay-2">
+            <div class="cost-factor-item">
+              <div class="cost-factor-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </div>
+              <div class="cost-factor-text">
+                <h4>Pool Type and Complexity</h4>
+                <p>An infinity pool, rooftop pool, or fully custom design involves more engineering and complex installation than a standard residential pool.</p>
+              </div>
+            </div>
+            <div class="cost-factor-item">
+              <div class="cost-factor-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg>
+              </div>
+              <div class="cost-factor-text">
+                <h4>Size and Depth</h4>
+                <p>Larger pools require more materials, more excavation, greater structural reinforcement, and larger filtration systems.</p>
+              </div>
+            </div>
+            <div class="cost-factor-item">
+              <div class="cost-factor-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+              </div>
+              <div class="cost-factor-text">
+                <h4>Materials and Finishes</h4>
+                <p>The interior finish, coping, decking, and surrounding materials are among the more visible cost variables in any build.</p>
+              </div>
+            </div>
+            <div class="cost-factor-item">
+              <div class="cost-factor-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+              </div>
+              <div class="cost-factor-text">
+                <h4>Filtration and Equipment</h4>
+                <p>The filtration system, pumps, and any heating or sanitation equipment add to the project cost and are specified based on the pool's size and use.</p>
+              </div>
+            </div>
+            <div class="cost-factor-item">
+              <div class="cost-factor-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+              </div>
+              <div class="cost-factor-text">
+                <h4>Site Conditions</h4>
+                <p>Ground conditions, access to the site, and structural assessments required for rooftop or terrace pools affect both time and cost of construction.</p>
+              </div>
+            </div>
+            <div class="cost-factor-item">
+              <div class="cost-factor-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+              </div>
+              <div class="cost-factor-text">
+                <h4>Location</h4>
+                <p>Where your property is located influences logistics, material transport, and in some cases the availability of specific materials or finishing options.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         WATERPROOFING (split band)
+    ========================================================= -->
+    <section id="waterproofing" aria-labelledby="wp-heading">
+      <div class="container">
+        <div class="split-band">
+          <div class="split-image-col reveal">
+            <img src="assets/waterproofing-detail.jpg" alt="Professional waterproofing membrane application on swimming pool concrete shell" width="900" height="675" loading="lazy">
+          </div>
+          <div class="split-content-col reveal reveal-delay-2">
+            <span class="section-label">Waterproofing</span>
+            <h2 id="wp-heading">Why Waterproofing Is Central to Every Pool Build</h2>
+            <p>Water leakage is one of the most damaging and costly problems a pool owner can face — and in most cases, it is preventable when waterproofing is treated as a priority from the start of construction, not a finishing step.</p>
+            <p>A swimming pool holds a significant volume of water under constant pressure against its walls and floor. If the waterproofing membrane or treatment is inadequate, water finds its way through cracks in the structure, through joints, or through poorly sealed penetrations. The consequences extend beyond the pool itself: water migrating through a structure can damage surrounding materials, undermine foundations, and in rooftop or terrace installations, cause serious damage to the building below.</p>
+            <p>At Allure Swimming Pools, waterproofing and structural planning are integrated into the design process — not added as a corrective measure at the end.</p>
+            <ul class="detail-list" aria-label="Waterproofing approach">
+              <li class="detail-check-item">
+                <div class="check-icon" aria-hidden="true">
+                  <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 6 5 9 10 3"/></svg>
+                </div>
+                <p>Appropriate treatments specified based on pool type, construction method, and site conditions</p>
+              </li>
+              <li class="detail-check-item">
+                <div class="check-icon" aria-hidden="true">
+                  <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 6 5 9 10 3"/></svg>
+                </div>
+                <p>Work carried out before any interior finishing is applied</p>
+              </li>
+              <li class="detail-check-item">
+                <div class="check-icon" aria-hidden="true">
+                  <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 6 5 9 10 3"/></svg>
+                </div>
+                <p>Reduces the likelihood of remedial work and gives you confidence the structure is sound</p>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         FILTRATION SYSTEMS (split band reversed)
+    ========================================================= -->
+    <section id="filtration-systems" aria-labelledby="fs-heading">
+      <div class="container">
+        <div class="split-band split-band-reverse">
+          <div class="split-content-col reveal">
+            <span class="section-label">Filtration</span>
+            <h2 id="fs-heading">Filtration and Circulation: The Foundation of Water Quality</h2>
+            <p>A swimming pool is only as pleasant to use as its water is clean. Clear, hygienic water does not happen by itself — it is the result of a correctly planned and maintained filtration and circulation system working continuously in the background.</p>
+            <p>Filtration removes particulate matter, debris, and contaminants from the water. Circulation ensures that water moves through the filtration system consistently, preventing stagnant zones where algae and bacteria can develop. When either of these is poorly planned, the result is water that clouds quickly, requires excessive chemical treatment, and becomes unpleasant or even unsafe for swimmers.</p>
+            <p>The filtration system for your pool needs to be sized and specified for the pool's volume and its expected usage. Allure Swimming Pools plans and installs filtration and circulation systems as part of our full construction service, with the system specified during the design phase and sized appropriately for your pool.</p>
+          </div>
+          <div class="split-image-col reveal reveal-delay-2">
+            <img src="assets/filtration-system-equipment.jpg" alt="Professional pool filtration and pump equipment room with stainless steel systems" width="900" height="675" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         RENOVATION
+    ========================================================= -->
+    <section id="renovation" aria-labelledby="reno-heading">
+      <div class="container">
+        <div class="renovation-layout">
+          <div class="renovation-content reveal">
+            <span class="section-label">Renovation</span>
+            <h2 id="reno-heading">Renovating or Upgrading an Existing Pool</h2>
+            <p>Not every pool project starts from the ground up. If you own a swimming pool that is showing its age — cracked or stained tiles, deteriorating surfaces, waterproofing that has failed, or filtration equipment that is no longer performing — renovation is often a practical and cost-effective alternative to full replacement.</p>
+            <p>Pool renovation can address a range of issues: resurfacing the interior, replacing worn or damaged tiles, repairing or upgrading the waterproofing layer, replacing outdated filtration equipment, or modifying the pool's layout to better suit how it is used today.</p>
+            <p>We work with homeowners, villa owners, and commercial property managers who need their existing pools brought back to a high standard. The process begins with an assessment of the pool's current condition, so we can give you a clear picture of what the work involves and what the result will be.</p>
+            <a href="#enquiry-form" class="btn btn-primary">Discuss Your Renovation Project</a>
+          </div>
+          <div class="renovation-image reveal reveal-delay-2">
+            <img src="assets/pool-renovation-before-after.jpg" alt="Swimming pool renovation with fresh white tiles being laid and new coping stones installed" width="1200" height="675" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         MAINTENANCE
+    ========================================================= -->
+    <section id="maintenance" aria-labelledby="maint-heading">
+      <div class="container">
+        <div class="maintenance-layout">
+          <div class="maintenance-sticky reveal">
+            <span class="section-label">Maintenance</span>
+            <h2 id="maint-heading">Keeping Your Pool in Good Condition Over Time</h2>
+            <p>A swimming pool requires consistent care to remain clean, safe, and pleasant to use. Without regular maintenance, water chemistry drifts out of balance, filtration systems accumulate debris that reduces their efficiency, and surfaces deteriorate faster than they should.</p>
+            <p style="margin-top:16px;">For many pool owners — particularly at hotels, resorts, and clubs where the pool is in continuous use — managing this internally is not practical. Allure Swimming Pools offers maintenance and long-term care services designed to keep your pool performing well without placing the burden of day-to-day management on you.</p>
+          </div>
+
+          <div class="maintenance-tasks reveal reveal-delay-2">
+            <div class="maintenance-task">
+              <h4>Surface Cleaning</h4>
+              <p>Regular brushing and vacuuming of pool walls and floor to remove algae, debris, and biofilm before it builds up.</p>
+            </div>
+            <div class="maintenance-task">
+              <h4>Water Chemistry</h4>
+              <p>Testing and adjusting pH, chlorine, alkalinity, and other parameters to keep the water balanced, clear, and safe for swimmers.</p>
+            </div>
+            <div class="maintenance-task">
+              <h4>Filtration Upkeep</h4>
+              <p>Cleaning and inspecting filter media, skimmer baskets, and pump equipment to maintain circulation efficiency.</p>
+            </div>
+            <div class="maintenance-task">
+              <h4>Equipment Inspection</h4>
+              <p>Checking pumps, heaters, automation systems, and connections to identify developing issues before they become serious problems.</p>
+            </div>
+            <div class="maintenance-task">
+              <h4>Debris Removal</h4>
+              <p>Netting and skimming the water surface to remove leaves, insects, and other material that affects filtration load.</p>
+            </div>
+            <div class="maintenance-task">
+              <h4>Surface Condition Monitoring</h4>
+              <p>Identifying early signs of tile, grout, or coating deterioration so issues are addressed before they require major remedial work.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         WHY ALLURE
+    ========================================================= -->
+    <section id="why-allure" aria-labelledby="wa-heading">
+      <div class="container">
+        <div class="why-allure-layout">
+          <div class="why-allure-image reveal">
+            <img src="assets/completed-luxury-pool.jpg" alt="Completed luxury swimming pool at a premium villa with still turquoise water and perfect landscaping" width="1200" height="675" loading="lazy">
+          </div>
+          <div class="why-allure-content reveal reveal-delay-2">
+            <span class="section-label">Why Allure</span>
+            <h2 id="wa-heading">Why Choose Allure Swimming Pools</h2>
+            <p>There is no shortage of pool builders. What distinguishes one from another is how they approach the work — the care taken in planning, the quality of materials and construction practices applied, and how they treat the client throughout the project.</p>
+            <div class="differentiators-list">
+              <div class="differentiator-item">
+                <div class="diff-num" aria-hidden="true">01</div>
+                <div class="diff-text">
+                  <h4>Every Pool Is Designed for Your Property</h4>
+                  <p>We do not apply a standard template and adjust it to fit your site. Every design is developed around your property's dimensions, its architecture, your preferences, and how you intend to use the pool.</p>
+                </div>
+              </div>
+              <div class="differentiator-item">
+                <div class="diff-num" aria-hidden="true">02</div>
+                <div class="diff-text">
+                  <h4>Planning That Reflects the Whole Project</h4>
+                  <p>Good pool construction begins with thorough planning. We address waterproofing, structural requirements, filtration sizing, and finishing specifications during the design phase — not as problems to solve mid-construction.</p>
+                </div>
+              </div>
+              <div class="differentiator-item">
+                <div class="diff-num" aria-hidden="true">03</div>
+                <div class="diff-text">
+                  <h4>Clear Communication Throughout</h4>
+                  <p>We keep you informed about construction stages, what is happening, and what comes next. If something needs a decision from you, we bring it to you clearly. You are never left wondering where your project stands.</p>
+                </div>
+              </div>
+              <div class="differentiator-item">
+                <div class="diff-num" aria-hidden="true">04</div>
+                <div class="diff-text">
+                  <h4>Construction Quality That Holds</h4>
+                  <p>The materials and construction practices we apply are chosen for durability and long-term performance. A pool that looks good on day one but requires significant repairs within a few years is not a well-built pool.</p>
+                </div>
+              </div>
+              <div class="differentiator-item">
+                <div class="diff-num" aria-hidden="true">05</div>
+                <div class="diff-text">
+                  <h4>Long-Term Usability Built In</h4>
+                  <p>We consider how your pool will function and look five or ten years from now — not just at handover. This shapes decisions about waterproofing, filtration capacity, finish materials, and design details.</p>
+                </div>
+              </div>
+              <div class="differentiator-item">
+                <div class="diff-num" aria-hidden="true">06</div>
+                <div class="diff-text">
+                  <h4>End-to-End Support</h4>
+                  <p>From your initial consultation through design, construction, waterproofing, filtration, finishing, and ongoing maintenance, Allure Swimming Pools can support every stage of your pool's life.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CTA BAND
+    ========================================================= -->
+    <section id="design-gallery-cta" aria-labelledby="cta-heading">
+      <div class="container">
+        <div class="cta-band-inner reveal">
+          <h2 id="cta-heading">Start Planning Your Pool</h2>
+          <p>Whether you have a clear vision for your pool or you are still exploring what is possible for your property, the best place to start is a conversation. Tell us about your project — your property type, the pool you have in mind, and what you want from it.</p>
+          <div class="cta-actions">
+            <a href="#enquiry-form" class="btn btn-primary" style="font-size:1.05rem;padding:16px 36px;">Explore Swimming Pool Designs</a>
+            <a href="#who-we-serve" class="btn btn-ghost">Learn About Your Options</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ENQUIRY FORM
+    ========================================================= -->
+    <section id="enquiry-form" aria-labelledby="form-heading">
+      <div class="container">
+        <div class="form-layout">
+          <div class="form-intro reveal">
+            <span class="section-label">Get a Quote</span>
+            <h2 id="form-heading">Request a Free Consultation</h2>
+            <p>Fill in the form to get in touch with the Allure Swimming Pools team. Tell us about your property, the type of pool you are considering, and where you are in the planning process. We will come back to you to discuss your project and, where appropriate, arrange a site visit.</p>
+            <p>You can use this form to request a free consultation, ask for a construction cost estimate, or simply share your project requirements and ask us a question. All enquiries are welcome.</p>
+
+            <div class="form-info-list">
+              <div class="form-info-item">
+                <div class="form-info-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+                </div>
+                <div class="form-info-text">
+                  <h4>What type of pool?</h4>
+                  <p>Residential pool, commercial pool, infinity pool, rooftop or terrace pool, custom pool design, or pool renovation.</p>
+                </div>
+              </div>
+              <div class="form-info-item">
+                <div class="form-info-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                </div>
+                <div class="form-info-text">
+                  <h4>What type of property?</h4>
+                  <p>Home, villa or farmhouse, hotel or resort, club, or commercial development.</p>
+                </div>
+              </div>
+              <div class="form-info-item">
+                <div class="form-info-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+                </div>
+                <div class="form-info-text">
+                  <h4>Where is the property?</h4>
+                  <p>Tell us the city or area — this helps us understand logistics and site-specific considerations.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="contact-details-block">
+              <h4>Direct Contact</h4>
+              <div class="contact-detail-line">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                <a href="mailto:sneha@allurekitchensinks.com">sneha@allurekitchensinks.com</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-form-wrap reveal reveal-delay-2">
+            <form id="contactForm" novalidate aria-label="Enquiry form">
+              <div class="form-row">
+                <div class="field-group">
+                  <label for="f-name">Name *</label>
+                  <input type="text" id="f-name" name="name" required placeholder="Your full name" autocomplete="name">
+                </div>
+                <div class="field-group">
+                  <label for="f-email">Email *</label>
+                  <input type="email" id="f-email" name="email" required placeholder="your@email.com" autocomplete="email">
+                </div>
+                <div class="field-group">
+                  <label for="f-phone">Phone</label>
+                  <input type="tel" id="f-phone" name="phone" placeholder="+91 00000 00000" autocomplete="tel">
+                </div>
+                <div class="field-group">
+                  <label for="f-company">Company / Property Name</label>
+                  <input type="text" id="f-company" name="company" placeholder="Optional" autocomplete="organization">
+                </div>
+                <div class="field-group full">
+                  <label for="f-message">Your requirements *</label>
+                  <textarea id="f-message" name="message" required placeholder="Tell us about your property type, the pool you have in mind, your location, and what stage your project is at. Any specific requirements or questions are welcome."></textarea>
+                </div>
+              </div>
+              <div class="form-submit-row">
+                <button type="submit" class="btn btn-primary" id="submitBtn">Submit Your Enquiry</button>
+              </div>
+              <div id="form-status" role="alert" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Main script -->
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================
+      // INTERSECTION OBSERVER — reveal on scroll
+      // =========================================================
+      try {
+        var revealEls = document.querySelectorAll('.reveal');
+        if (revealEls.length && 'IntersectionObserver' in window) {
+          var delays = [0, 100, 200, 300, 400, 500];
+          var revealObs = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry, idx) {
+              if (entry.isIntersecting) {
+                var el = entry.target;
+                var delay = 0;
+                if (el.classList.contains('reveal-delay-1')) delay = delays[1];
+                else if (el.classList.contains('reveal-delay-2')) delay = delays[2];
+                else if (el.classList.contains('reveal-delay-3')) delay = delays[3];
+                else if (el.classList.contains('reveal-delay-4')) delay = delays[4];
+                else if (el.classList.contains('reveal-delay-5')) delay = delays[5];
+                setTimeout(function () { el.classList.add('in'); }, delay);
+                revealObs.unobserve(el);
+              }
+            });
+          }, { threshold: 0.1, rootMargin: '0px 0px -48px 0px' });
+
+          revealEls.forEach(function (el) { revealObs.observe(el); });
+        } else {
+          revealEls.forEach(function (el) { el.classList.add('in'); });
+        }
+      } catch (e) {}
+
+      // =========================================================
+      // MARQUEE — pause on reduced motion (listener, not CSS-only)
+      // =========================================================
+      try {
+        var marqueeTrack = document.querySelector('.marquee-track');
+        if (marqueeTrack) {
+          var rmq = window.matchMedia('(prefers-reduced-motion: reduce)');
+          function applyMarquee(mq) {
+            marqueeTrack.style.animationPlayState = mq.matches ? 'paused' : 'running';
+          }
+          applyMarquee(rmq);
+          rmq.addEventListener('change', applyMarquee);
+        }
+      } catch (e) {}
+
+      // =========================================================
+      // PAUSE ANIMATIONS ON HIDDEN TAB
+      // =========================================================
+      try {
+        document.addEventListener('visibilitychange', function () {
+          document.body.classList.toggle('tab-hidden', document.hidden);
+        });
+      } catch (e) {}
+
+      // =========================================================
+      // SMOOTH SCROLL for anchor buttons
+      // =========================================================
+      try {
+        document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
+          anchor.addEventListener('click', function (e) {
+            var target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+              e.preventDefault();
+              target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+          });
+        });
+      } catch (e) {}
+
+    })();
+  </script>
+
+  <!-- Contact form script — isolated per OPERATING MODE -->
+  <script>
+    (function () {
+      'use strict';
+
+      var PROJECT_ID = "allure-swimming-pools";
+
+      var form = document.getElementById('contactForm');
+      var statusEl = document.getElementById('form-status');
+      var submitBtn = document.getElementById('submitBtn');
+
+      if (!form || !statusEl || !submitBtn) return;
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        var nameEl = document.getElementById('f-name');
+        var emailEl = document.getElementById('f-email');
+        var phoneEl = document.getElementById('f-phone');
+        var companyEl = document.getElementById('f-company');
+        var messageEl = document.getElementById('f-message');
+
+        if (!nameEl || !emailEl || !messageEl) return;
+
+        var name = nameEl.value.trim();
+        var email = emailEl.value.trim();
+        var phone = phoneEl ? phoneEl.value.trim() : '';
+        var company = companyEl ? companyEl.value.trim() : '';
+        var message = messageEl.value.trim();
+
+        if (!name || !email || !message) {
+          statusEl.className = 'error';
+          statusEl.textContent = 'Please fill in your name, email, and requirements before submitting.';
+          return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending...';
+        statusEl.className = '';
+        statusEl.textContent = '';
+        statusEl.style.display = 'none';
+
+        fetch('https://studio.b2botix.ai/api/leads', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            projectId: PROJECT_ID,
+            name: name,
+            email: email,
+            phone: phone,
+            company: company,
+            message: message
+          })
+        })
+        .then(function (res) {
+          return res.json().then(function (data) {
+            return { ok: res.ok, status: res.status, data: data };
+          });
+        })
+        .then(function (result) {
+          if (result.ok) {
+            statusEl.className = 'success';
+            statusEl.textContent = 'Thank you for your enquiry. The Allure Swimming Pools team will be in touch shortly to discuss your project.';
+            form.reset();
+          } else {
+            var msg = (result.data && result.data.error) ? result.data.error : 'Something went wrong. Please try again or email us directly at sneha@allurekitchensinks.com.';
+            statusEl.className = 'error';
+            statusEl.textContent = msg;
+          }
+        })
+        .catch(function () {
+          statusEl.className = 'error';
+          statusEl.textContent = 'We could not send your message right now. Please email us directly at sneha@allurekitchensinks.com.';
+        })
+        .finally(function () {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Submit Your Enquiry';
+          statusEl.style.display = 'block';
+        });
+      });
+
+    })();
+  </script><!-- lpb-footer:start — edit partials/footer.html, not this block -->
+<footer id="footer">
+  <style>
+    #footer {
+      background: var(--brand-accent, #123b5d);
+      color: rgba(255,255,255,0.88);
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+    }
+    #footer .footer-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 4rem 2rem 2.5rem;
+    }
+    #footer .footer-top {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 3rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+    #footer .footer-brand {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    #footer .footer-brand-logo {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+      color: #ffffff;
+      font-family: var(--font-display, 'Space Grotesk', system-ui, sans-serif);
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    #footer .footer-brand-desc {
+      font-size: 0.85rem;
+      line-height: 1.65;
+      color: rgba(255,255,255,0.65);
+      max-width: 28ch;
+    }
+    #footer .footer-contact-block {
+      margin-top: 0.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+    #footer .footer-contact-block a {
+      font-size: 0.84rem;
+      color: rgba(255,255,255,0.75);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    #footer .footer-contact-block a:hover {
+      color: var(--brand-accent-2, #35b8c4);
+    }
+    #footer .footer-nav-col h3 {
+      font-family: var(--font-display, 'Space Grotesk', system-ui, sans-serif);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.45);
+      margin: 0 0 1.1rem;
+    }
+    #footer .footer-nav-col ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    #footer .footer-nav-col ul li a {
+      font-size: 0.84rem;
+      color: rgba(255,255,255,0.72);
+      text-decoration: none;
+      transition: color 0.2s ease, padding-left 0.2s ease;
+      display: inline-block;
+    }
+    #footer .footer-nav-col ul li a:hover {
+      color: var(--brand-accent-2, #35b8c4);
+      padding-left: 0.3rem;
+    }
+    #footer .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding-top: 2rem;
+    }
+    #footer .footer-copy {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.4);
+      line-height: 1.5;
+    }
+    #footer .footer-cta-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.55rem 1.4rem;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: #ffffff;
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 6px;
+      letter-spacing: 0.02em;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    #footer .footer-cta-link:hover {
+      background: var(--brand-accent-2, #35b8c4);
+      border-color: var(--brand-accent-2, #35b8c4);
+    }
+    @media (max-width: 860px) {
+      #footer .footer-top {
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+      }
+      #footer .footer-brand {
+        grid-column: 1 / -1;
+      }
+    }
+    @media (max-width: 540px) {
+      #footer .footer-top {
+        grid-template-columns: 1fr;
+      }
+      #footer .footer-brand {
+        grid-column: auto;
+      }
+      #footer .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="/" class="footer-brand-logo" aria-label="Allure Kitchen Sinks home">
+          <img src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/allure-swimming-pools.png" alt="Allure Swimming Pools logo" style="max-height:32px;width:auto;object-fit:contain;display:block" loading="lazy">
+        </a>
+        <p class="footer-brand-desc">Premium pool design, construction, and renovation across South Africa. Built to last. Built to impress.</p>
+        <div class="footer-contact-block">
+          <a href="mailto:sneha@allurekitchensinks.com">sneha@allurekitchensinks.com</a>
+        </div>
+      </div>
+
+      <div class="footer-nav-col">
+        <h3>Services</h3>
+        <ul>
+          <li><a href="#services-overview">All Services</a></li>
+          <li><a href="#pool-types">Pool Types</a></li>
+          <li><a href="#construction-process">Construction</a></li>
+          <li><a href="#waterproofing">Waterproofing</a></li>
+          <li><a href="#filtration-systems">Filtration</a></li>
+          <li><a href="#renovation">Renovation</a></li>
+          <li><a href="#maintenance">Maintenance</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-nav-col">
+        <h3>Company</h3>
+        <ul>
+          <li><a href="#who-we-serve">Who We Serve</a></li>
+          <li><a href="#cost-factors">Cost Factors</a></li>
+          <li><a href="#why-allure">Why Allure</a></li>
+          <li><a href="#design-gallery-cta">Explore Designs</a></li>
+          <li><a href="#enquiry-form">Get a Quote</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-copy">
+        &copy; <span id="footer-year"></span> Allure Pool Construction. All rights reserved.
+      </p>
+      <a href="#enquiry-form" class="footer-cta-link">Get a Quote &rarr;</a>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      try {
+        var yearEl = document.getElementById('footer-year');
+        if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+        // Smooth scroll for footer anchor links
+        document.querySelectorAll('#footer a[href^="#"]').forEach(function (a) {
+          a.addEventListener('click', function (e) {
+            var target = document.querySelector(a.getAttribute('href'));
+            if (target) {
+              e.preventDefault();
+              target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+          });
+        });
+      } catch (e) {}
+    })();
+  </script>
+</footer>
+<!-- lpb-footer:end -->
+</body>
+</html>
+

@@ -1,0 +1,204 @@
+<footer id="footer">
+  <style>
+    #footer {
+      background: var(--brand-accent, #123b5d);
+      color: rgba(255,255,255,0.88);
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+    }
+    #footer .footer-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 4rem 2rem 2.5rem;
+    }
+    #footer .footer-top {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 3rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+    #footer .footer-brand {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    #footer .footer-brand-logo {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+      color: #ffffff;
+      font-family: var(--font-display, 'Space Grotesk', system-ui, sans-serif);
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    #footer .footer-brand-desc {
+      font-size: 0.85rem;
+      line-height: 1.65;
+      color: rgba(255,255,255,0.65);
+      max-width: 28ch;
+    }
+    #footer .footer-contact-block {
+      margin-top: 0.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+    #footer .footer-contact-block a {
+      font-size: 0.84rem;
+      color: rgba(255,255,255,0.75);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    #footer .footer-contact-block a:hover {
+      color: var(--brand-accent-2, #35b8c4);
+    }
+    #footer .footer-nav-col h3 {
+      font-family: var(--font-display, 'Space Grotesk', system-ui, sans-serif);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.45);
+      margin: 0 0 1.1rem;
+    }
+    #footer .footer-nav-col ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    #footer .footer-nav-col ul li a {
+      font-size: 0.84rem;
+      color: rgba(255,255,255,0.72);
+      text-decoration: none;
+      transition: color 0.2s ease, padding-left 0.2s ease;
+      display: inline-block;
+    }
+    #footer .footer-nav-col ul li a:hover {
+      color: var(--brand-accent-2, #35b8c4);
+      padding-left: 0.3rem;
+    }
+    #footer .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding-top: 2rem;
+    }
+    #footer .footer-copy {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.4);
+      line-height: 1.5;
+    }
+    #footer .footer-cta-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.55rem 1.4rem;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: #ffffff;
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 6px;
+      letter-spacing: 0.02em;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    #footer .footer-cta-link:hover {
+      background: var(--brand-accent-2, #35b8c4);
+      border-color: var(--brand-accent-2, #35b8c4);
+    }
+    @media (max-width: 860px) {
+      #footer .footer-top {
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+      }
+      #footer .footer-brand {
+        grid-column: 1 / -1;
+      }
+    }
+    @media (max-width: 540px) {
+      #footer .footer-top {
+        grid-template-columns: 1fr;
+      }
+      #footer .footer-brand {
+        grid-column: auto;
+      }
+      #footer .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="/" class="footer-brand-logo" aria-label="Allure Kitchen Sinks home">
+          <img src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/allure-swimming-pools.png" alt="Allure Swimming Pools logo" style="max-height:32px;width:auto;object-fit:contain;display:block" loading="lazy">
+        </a>
+        <p class="footer-brand-desc">Premium pool design, construction, and renovation across South Africa. Built to last. Built to impress.</p>
+        <div class="footer-contact-block">
+          <a href="mailto:sneha@allurekitchensinks.com">sneha@allurekitchensinks.com</a>
+        </div>
+      </div>
+
+      <div class="footer-nav-col">
+        <h3>Services</h3>
+        <ul>
+          <li><a href="#services-overview">All Services</a></li>
+          <li><a href="#pool-types">Pool Types</a></li>
+          <li><a href="#construction-process">Construction</a></li>
+          <li><a href="#waterproofing">Waterproofing</a></li>
+          <li><a href="#filtration-systems">Filtration</a></li>
+          <li><a href="#renovation">Renovation</a></li>
+          <li><a href="#maintenance">Maintenance</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-nav-col">
+        <h3>Company</h3>
+        <ul>
+          <li><a href="#who-we-serve">Who We Serve</a></li>
+          <li><a href="#cost-factors">Cost Factors</a></li>
+          <li><a href="#why-allure">Why Allure</a></li>
+          <li><a href="#design-gallery-cta">Explore Designs</a></li>
+          <li><a href="#enquiry-form">Get a Quote</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-copy">
+        &copy; <span id="footer-year"></span> Allure Pool Construction. All rights reserved.
+      </p>
+      <a href="#enquiry-form" class="footer-cta-link">Get a Quote &rarr;</a>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      try {
+        var yearEl = document.getElementById('footer-year');
+        if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+        // Smooth scroll for footer anchor links
+        document.querySelectorAll('#footer a[href^="#"]').forEach(function (a) {
+          a.addEventListener('click', function (e) {
+            var target = document.querySelector(a.getAttribute('href'));
+            if (target) {
+              e.preventDefault();
+              target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+          });
+        });
+      } catch (e) {}
+    })();
+  </script>
+</footer>
