@@ -1,0 +1,280 @@
+<footer id="footer">
+  <style>
+    #footer {
+      position: relative;
+      background: var(--brand-panel, #f4f7fa);
+      color: var(--text-secondary, #4a5568);
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+      border-top: 1px solid var(--brand-border, rgba(18,59,93,0.14));
+    }
+    /* brand accent bar: navy to aqua */
+    #footer::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--brand-accent, #123b5d), var(--brand-accent-2, #35b8c4));
+    }
+    #footer .footer-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 4.5rem 2rem 2rem;
+    }
+    #footer .footer-top {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+      gap: 3rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid var(--brand-border, rgba(18,59,93,0.14));
+    }
+    #footer .footer-brand {
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+    #footer .footer-brand-logo {
+      display: inline-flex;
+      align-items: center;
+      align-self: flex-start;
+      text-decoration: none;
+    }
+    #footer .footer-brand-logo img { height: 58px; }
+    @media (max-width: 1024px) { #footer .footer-brand-logo img { height: 52px; } }
+    @media (max-width: 640px) { #footer .footer-brand-logo img { height: 46px; } }
+    #footer .footer-brand-desc {
+      margin: 0;
+      font-family: var(--font-display, 'Space Grotesk', system-ui, sans-serif);
+      font-size: 1rem;
+      font-weight: 500;
+      line-height: 1.5;
+      color: var(--brand-accent, #123b5d);
+      max-width: 26ch;
+    }
+    #footer h3 {
+      font-family: var(--font-display, 'Space Grotesk', system-ui, sans-serif);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--brand-accent, #123b5d);
+      margin: 0 0 1.25rem;
+      padding-bottom: 0.6rem;
+      position: relative;
+    }
+    #footer h3::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 28px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--brand-accent-2, #35b8c4);
+    }
+    #footer .footer-nav-col ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+    #footer .footer-nav-col ul li a,
+    #footer .footer-contact-link {
+      font-size: 0.9rem;
+      line-height: 1.4;
+      color: var(--text-secondary, #4a5568);
+      text-decoration: none;
+      text-underline-offset: 4px;
+      text-decoration-thickness: 2px;
+      transition: color 0.2s ease;
+    }
+    #footer .footer-nav-col ul li a:hover,
+    #footer .footer-nav-col ul li a:focus-visible,
+    #footer .footer-contact-link:hover,
+    #footer .footer-contact-link:focus-visible {
+      color: var(--brand-accent, #123b5d);
+      text-decoration-line: underline;
+      text-decoration-color: var(--brand-accent-2, #35b8c4);
+    }
+    #footer .footer-contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+    #footer .footer-contact-icon {
+      flex-shrink: 0;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--brand-bg, #ffffff);
+      border: 1px solid var(--brand-border, rgba(18,59,93,0.14));
+      color: var(--brand-accent, #123b5d);
+    }
+    #footer .footer-contact-icon svg {
+      width: 16px;
+      height: 16px;
+    }
+    #footer .footer-contact-text {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+      min-width: 0;
+    }
+    #footer .footer-contact-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--brand-accent, #123b5d);
+    }
+    #footer .footer-contact-link {
+      overflow-wrap: anywhere;
+    }
+    #footer .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding-top: 1.75rem;
+    }
+    #footer .footer-copy {
+      margin: 0;
+      font-size: 0.82rem;
+      color: var(--text-secondary, #4a5568);
+      line-height: 1.5;
+    }
+    #footer .footer-cta-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.7rem 1.5rem;
+      background: var(--brand-accent, #123b5d);
+      border: 1px solid var(--brand-accent, #123b5d);
+      color: #ffffff;
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 6px;
+      letter-spacing: 0.02em;
+      transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    #footer .footer-cta-link:hover,
+    #footer .footer-cta-link:focus-visible {
+      background: var(--brand-accent-hover, #0e2e49);
+      border-color: var(--brand-accent-hover, #0e2e49);
+      box-shadow: 0 4px 16px rgba(53,184,196,0.3);
+    }
+    #footer a:focus-visible {
+      outline: 2px solid var(--brand-accent-2, #35b8c4);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+    @media (max-width: 1024px) {
+      #footer .footer-top {
+        grid-template-columns: minmax(0,0.8fr) minmax(0,1fr) minmax(0,1.3fr);
+        gap: 2.5rem;
+      }
+      #footer .footer-brand {
+        grid-column: 1 / -1;
+      }
+    }
+    @media (max-width: 640px) {
+      #footer .footer-inner {
+        padding: 3.5rem 1.25rem 1.75rem;
+      }
+      #footer .footer-top {
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem 1.5rem;
+      }
+      #footer .footer-contact-col {
+        grid-column: 1 / -1;
+      }
+      #footer .footer-bottom {
+        flex-direction: column-reverse;
+        align-items: stretch;
+        text-align: center;
+      }
+    }
+    @media (max-width: 380px) {
+      #footer .footer-top {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="/" class="footer-brand-logo" aria-label="Allure Swimming Pools home">
+          <img src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/allure-swimming-pools.png" alt="Allure Swimming Pools logo" width="443" height="308" style="width:auto;object-fit:contain;display:block" loading="lazy">
+        </a>
+        <p class="footer-brand-desc">Your Vision. Your Space. Your Swimming Pool.</p>
+      </div>
+
+      <div class="footer-nav-col">
+        <h3>Services</h3>
+        <ul>
+          <li><a href="#pool-types">Pool Types</a></li>
+          <li><a href="#maintenance">Maintenance</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-nav-col">
+        <h3>Company</h3>
+        <ul>
+          <li><a href="#who-we-serve">Problem Statement</a></li>
+          <li><a href="#cost-factors">Cost Factors</a></li>
+          <li><a href="#why-allure">Why Choose Allure</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#enquiry-form">Request a Free Consultation</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-contact-col">
+        <h3>Contact</h3>
+        <div class="footer-contact-item">
+          <span class="footer-contact-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </span>
+          <span class="footer-contact-text">
+            <span class="footer-contact-label">Email</span>
+            <a class="footer-contact-link" href="mailto:sneha@allurekitchensinks.com">sneha@allurekitchensinks.com</a>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-copy">
+        &copy; <span id="footer-year"></span> Allure Swimming Pools. All rights reserved.
+      </p>
+      <a href="#enquiry-form" class="footer-cta-link">Request a Free Consultation &rarr;</a>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      try {
+        var yearEl = document.getElementById('footer-year');
+        if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+        // Smooth scroll for footer anchor links
+        document.querySelectorAll('#footer a[href^="#"]').forEach(function (a) {
+          a.addEventListener('click', function (e) {
+            var target = document.querySelector(a.getAttribute('href'));
+            if (target) {
+              e.preventDefault();
+              target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+          });
+        });
+      } catch (e) {}
+    })();
+  </script>
+</footer>
