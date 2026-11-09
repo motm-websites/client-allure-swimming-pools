@@ -52,8 +52,8 @@
       --shadow-lg: 0 12px 40px rgba(18,59,93,0.13), 0 4px 12px rgba(18,59,93,0.07);
 
       --max-w: 1200px;
-      --section-py: 100px;
-      --section-py-sm: 64px;
+      --section-py-sm: 48px;
+      --section-py: clamp(var(--section-py-sm), 6vw, 60px);
     }
 
     /* =========================================================
@@ -132,7 +132,7 @@
 
     .section-heading-block {
       max-width: 760px;
-      margin-bottom: 56px;
+      margin-bottom: clamp(40px, 4.5vw, 56px);
     }
 
     .section-heading-block h2 {
@@ -465,7 +465,7 @@
     .audience-image-wrapper {
       border-radius: var(--radius-lg);
       overflow: hidden;
-      margin-bottom: 48px;
+      margin-bottom: clamp(36px, 4vw, 48px);
       aspect-ratio: 16/7;
       box-shadow: var(--shadow-lg);
     }
@@ -948,7 +948,7 @@
        CTA BAND
     ========================================================= */
     #design-gallery-cta {
-      padding: 100px 0;
+      padding: var(--section-py) 0;
       background: var(--brand-accent);
       position: relative;
       overflow: hidden;
@@ -1162,7 +1162,7 @@
     .form-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 16px;
+      column-gap: 16px; /* rows are spaced by .field-group margin; a row gap would double it when stacked */
     }
 
     .field-group {
