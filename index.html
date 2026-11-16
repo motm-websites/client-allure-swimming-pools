@@ -793,65 +793,207 @@
     /* =========================================================
        MAINTENANCE
     ========================================================= */
-    #maintenance {
-      padding: var(--section-py) 0;
-      background: var(--brand-bg);
-    }
+ 
 
-    .maintenance-layout {
-      display: grid;
-      grid-template-columns: 1fr 1.4fr;
-      gap: 60px;
-      align-items: start;
-    }
+#maintenance {
+  padding: var(--section-py) 0;
+  background: var(--brand-bg);
+}
 
-    .maintenance-sticky {
-      position: sticky;
-      top: 100px;
-    }
+.maintenance-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+}
 
-    .maintenance-sticky h2 { margin-bottom: 20px; }
+/* Intro Layout */
 
-    .maintenance-tasks {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-    }
+.maintenance-intro-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
+  gap: 48px;
+  align-items: stretch;
+}
 
-    .maintenance-task {
-      background: var(--brand-panel);
-      border-radius: var(--radius-sm);
-      padding: 20px;
-      border: 1px solid var(--brand-border);
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
+.maintenance-content {
+  align-self: center;
+}
 
-    .maintenance-task:hover {
-      border-color: var(--brand-accent);
-      box-shadow: var(--shadow-sm);
-    }
+.maintenance-content h2 {
+  margin-bottom: 20px;
+}
 
-    .maintenance-task h4 {
-      font-size: 0.9rem;
-      margin-bottom: 6px;
-      color: var(--brand-accent);
-    }
+.maintenance-warning {
+  margin-top: 16px;
+}
 
-    .maintenance-task p {
-      font-size: 0.85rem;
-      max-width: none;
-      line-height: 1.55;
-    }
+/* Maintenance Image */
 
-    @media (max-width: 860px) {
-      .maintenance-layout { grid-template-columns: 1fr; gap: 36px; }
-      .maintenance-sticky { position: static; }
-    }
+.maintenance-image {
+  width: 100%;
+  min-height: 420px;
+  max-height: 520px;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
 
-    @media (max-width: 540px) {
-      .maintenance-tasks { grid-template-columns: 1fr; }
-    }
+.maintenance-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 420px;
+  max-height: 520px;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.6s ease, filter 0.5s ease;
+}
 
+.maintenance-image:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.16);
+}
+
+.maintenance-image:hover img {
+  transform: scale(1.06);
+  filter: saturate(1.08);
+}
+
+/* Maintenance Tasks Grid */
+
+.maintenance-tasks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+/* Individual Maintenance Boxes */
+
+.maintenance-task {
+  position: relative;
+  overflow: hidden;
+  background: var(--brand-panel);
+  border-radius: var(--radius-sm);
+  padding: 22px 20px;
+  border: 1px solid var(--brand-border);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+  transition:
+    transform 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease,
+    background 0.35s ease;
+}
+
+/* Animated Top Accent Line */
+
+.maintenance-task::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--brand-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s ease;
+}
+
+/* Box Hover Effect */
+
+.maintenance-task:hover {
+  transform: translateY(-7px);
+  border-color: var(--brand-accent);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.12);
+  background: var(--brand-panel);
+}
+
+.maintenance-task:hover::before {
+  transform: scaleX(1);
+}
+
+/* Box Content */
+
+.maintenance-task h4 {
+  font-size: 0.9rem;
+  margin-bottom: 8px;
+  color: var(--brand-accent);
+  transition: transform 0.3s ease;
+}
+
+.maintenance-task:hover h4 {
+  transform: translateX(4px);
+}
+
+.maintenance-task p {
+  font-size: 0.85rem;
+  max-width: none;
+  line-height: 1.55;
+}
+
+/* Tablet */
+
+@media (max-width: 860px) {
+  .maintenance-intro-layout {
+    grid-template-columns: 1fr 0.8fr;
+    gap: 28px;
+  }
+
+  .maintenance-tasks {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 640px) {
+  .maintenance-intro-layout {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .maintenance-image {
+    min-height: 0;
+    max-height: none;
+    aspect-ratio: 16 / 10;
+  }
+
+  .maintenance-image img {
+    min-height: 0;
+    max-height: none;
+  }
+
+  .maintenance-tasks {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Reduced Motion Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .maintenance-image,
+  .maintenance-image img,
+  .maintenance-task,
+  .maintenance-task::before,
+  .maintenance-task h4 {
+    transition: none;
+  }
+
+  .maintenance-image:hover,
+  .maintenance-task:hover {
+    transform: none;
+  }
+
+  .maintenance-image:hover img {
+    transform: none;
+    filter: none;
+  }
+
+  .maintenance-task:hover h4 {
+    transform: none;
+  }
+}
     /* =========================================================
        WHY ALLURE
     ========================================================= */
@@ -1981,45 +2123,69 @@
          MAINTENANCE
     ========================================================= -->
     <section id="maintenance" aria-labelledby="maint-heading">
-      <div class="container">
-        <div class="maintenance-layout">
-          <div class="maintenance-sticky reveal">
-            <span class="section-label">Pool Maintenance</span>
-            <h2 id="maint-heading">Keep Your Swimming Pool Clean, Safe &amp; Ready to Enjoy</h2>
-            <p>A swimming pool requires consistent care to maintain water quality, equipment performance, and the overall swimming experience.</p>
-            <p style="margin-top:16px;"><strong>What Happens When a Swimming Pool Is Not Maintained?</strong><br>Neglected swimming pools may develop cloudy water, algae growth, scaling, equipment problems, and increased repair requirements. A regular maintenance schedule helps identify issues early and supports better long-term pool care.</p>
-            <img src="assets\pool-maintainence-new.webp" alt="Aerial view of a swimming pool being cleaned, with a cleaning hose in the water and a worker cleaning the deck" width="900" height="560" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;object-fit:cover;border-radius:var(--radius-lg);box-shadow:var(--shadow-lg);margin-top:28px;aspect-ratio:45/28;">
-          </div>
+  <div class="container">
+    <div class="maintenance-layout">
 
-          <div class="maintenance-tasks reveal reveal-delay-2">
-            <div class="maintenance-task">
-              <h4>Water quality testing</h4>
-              <p>Helps maintain appropriate water chemistry</p>
-            </div>
-            <div class="maintenance-task">
-              <h4>Regular pool cleaning</h4>
-              <p>Removes debris, dirt, and contaminants</p>
-            </div>
-            <div class="maintenance-task">
-              <h4>Filter cleaning</h4>
-              <p>Supports effective filtration</p>
-            </div>
-            <div class="maintenance-task">
-              <h4>Pump inspection</h4>
-              <p>Helps maintain water circulation</p>
-            </div>
-            <div class="maintenance-task">
-              <h4>Waterproofing inspection</h4>
-              <p>Helps identify potential leakage concerns</p>
-            </div>
-            <div class="maintenance-task">
-              <h4>Equipment servicing</h4>
-              <p>Supports long-term equipment performance</p>
-            </div>
-          </div>
+      <div class="maintenance-intro-layout">
+        <div class="maintenance-content reveal">
+          <span class="section-label">Pool Maintenance</span>
+
+          <h2 id="maint-heading">Keep Your Swimming Pool Clean, Safe &amp; Ready to Enjoy</h2>
+
+          <p>A swimming pool requires consistent care to maintain water quality, equipment performance, and the overall swimming experience.</p>
+
+          <p class="maintenance-warning">
+            <strong>What Happens When a Swimming Pool Is Not Maintained?</strong><br>
+            Neglected swimming pools may develop cloudy water, algae growth, scaling, equipment problems, and increased repair requirements. A regular maintenance schedule helps identify issues early and supports better long-term pool care.
+          </p>
+        </div>
+
+        <div class="maintenance-image reveal reveal-delay-2">
+          <img
+            src="assets/pool-maintainence-new.webp"
+            alt="Aerial view of a swimming pool being cleaned, with a cleaning hose in the water and a worker cleaning the deck"
+            width="900"
+            height="560"
+            loading="lazy"
+            decoding="async">
         </div>
       </div>
-    </section>
+
+      <div class="maintenance-tasks reveal">
+        <div class="maintenance-task">
+          <h4>Water quality testing</h4>
+          <p>Helps maintain appropriate water chemistry</p>
+        </div>
+
+        <div class="maintenance-task">
+          <h4>Regular pool cleaning</h4>
+          <p>Removes debris, dirt, and contaminants</p>
+        </div>
+
+        <div class="maintenance-task">
+          <h4>Filter cleaning</h4>
+          <p>Supports effective filtration</p>
+        </div>
+
+        <div class="maintenance-task">
+          <h4>Pump inspection</h4>
+          <p>Helps maintain water circulation</p>
+        </div>
+
+        <div class="maintenance-task">
+          <h4>Waterproofing inspection</h4>
+          <p>Helps identify potential leakage concerns</p>
+        </div>
+
+        <div class="maintenance-task">
+          <h4>Equipment servicing</h4>
+          <p>Supports long-term equipment performance</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
 
     <!-- =========================================================
          WHY ALLURE
