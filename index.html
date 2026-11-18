@@ -1368,6 +1368,100 @@
       .gallery-item:nth-child(4n) { aspect-ratio: 1 / 1; }
     }
 
+    /* Gallery lightbox */
+    #gallery .gallery-item { cursor: pointer; }
+    #gallery .gallery-item:focus-visible { outline: 3px solid var(--brand-accent-2); outline-offset: 3px; }
+
+    .gallery-lightbox {
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      max-height: none;
+      margin: 0;
+      padding: clamp(56px, 7vw, 80px) clamp(12px, 8vw, 104px);
+      border: 0;
+      background: transparent;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s var(--ease-out);
+    }
+    .gallery-lightbox[open] { display: flex; }
+    .gallery-lightbox::backdrop {
+      background: rgba(7, 22, 36, 0.9);
+      backdrop-filter: blur(4px);
+      opacity: 0;
+      transition: opacity 0.3s var(--ease-out);
+    }
+    .gallery-lightbox.is-open,
+    .gallery-lightbox.is-open::backdrop { opacity: 1; }
+
+    .gallery-lightbox-img {
+      display: block;
+      width: auto;
+      height: auto;
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      border-radius: 10px;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
+      transform: scale(0.94);
+      transition: transform 0.4s var(--ease-out), opacity 0.2s ease;
+    }
+    .gallery-lightbox.is-open .gallery-lightbox-img { transform: scale(1); }
+    .gallery-lightbox-img.is-swapping { opacity: 0; }
+
+    .gallery-lightbox-btn {
+      position: absolute;
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      color: #fff;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s var(--ease-out);
+    }
+    .gallery-lightbox-btn:hover { background: var(--brand-accent-2); border-color: var(--brand-accent-2); }
+    .gallery-lightbox-btn:focus-visible { outline: 2px solid var(--brand-accent-2); outline-offset: 3px; }
+    .gallery-lightbox-close { top: 16px; right: 16px; }
+    .gallery-lightbox-close:hover { transform: rotate(90deg); }
+    .gallery-lightbox-prev,
+    .gallery-lightbox-next { top: 50%; margin-top: -24px; }
+    .gallery-lightbox-prev { left: clamp(8px, 2vw, 28px); }
+    .gallery-lightbox-next { right: clamp(8px, 2vw, 28px); }
+    .gallery-lightbox-prev:hover { transform: translateX(-3px); }
+    .gallery-lightbox-next:hover { transform: translateX(3px); }
+    .gallery-lightbox-count {
+      position: absolute;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      letter-spacing: 0.08em;
+      color: rgba(255, 255, 255, 0.8);
+    }
+    html.gallery-lightbox-lock { overflow: hidden; }
+
+    @media (max-width: 540px) {
+      .gallery-lightbox-btn { width: 42px; height: 42px; }
+      .gallery-lightbox-prev,
+      .gallery-lightbox-next { top: auto; bottom: 10px; margin-top: 0; }
+      .gallery-lightbox-close { top: 10px; right: 10px; }
+      .gallery-lightbox-count { bottom: 22px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .gallery-lightbox,
+      .gallery-lightbox::backdrop,
+      .gallery-lightbox-img,
+      .gallery-lightbox-btn { transition: none; }
+      .gallery-lightbox-img { transform: none; }
+    }
+
     /* =========================================================
        ENQUIRY FORM
     ========================================================= */
@@ -1724,10 +1818,10 @@
       font-weight: 700;
       letter-spacing: -0.01em;
     }
-    /* logo size: header and footer share 58 / 52 / 46px heights */
-    #nav .nav-logo img { height: 58px; }
-    @media (max-width: 1024px) { #nav .nav-logo img { height: 52px; } }
-    @media (max-width: 640px) { #nav .nav-logo img { height: 46px; } }
+    /* logo size: header and footer share 66 / 62 / 56px heights (header bar is 68px) */
+    #nav .nav-logo img { height: 66px; }
+    @media (max-width: 1024px) { #nav .nav-logo img { height: 62px; } }
+    @media (max-width: 640px) { #nav .nav-logo img { height: 56px; } }
     #nav .nav-links {
       display: flex;
       align-items: center;
@@ -2447,6 +2541,87 @@
           </figure>
         </div>
       </div>
+
+      <dialog class="gallery-lightbox" aria-label="Gallery image preview">
+        <img class="gallery-lightbox-img" src="" alt="">
+        <button type="button" class="gallery-lightbox-btn gallery-lightbox-close" aria-label="Close preview">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+        <button type="button" class="gallery-lightbox-btn gallery-lightbox-prev" aria-label="Previous image">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <button type="button" class="gallery-lightbox-btn gallery-lightbox-next" aria-label="Next image">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+        <span class="gallery-lightbox-count" aria-live="polite"></span>
+      </dialog>
+      <script>
+        (function () {
+          var grid = document.querySelector('#gallery .gallery-grid');
+          var box = document.querySelector('#gallery .gallery-lightbox');
+          if (!grid || !box || !box.showModal) return;
+          var img = box.querySelector('.gallery-lightbox-img');
+          var count = box.querySelector('.gallery-lightbox-count');
+          var index = 0, closing = null, last = null;
+          // queried live: photos that fail to load remove themselves from the grid
+          function items() { return grid.querySelectorAll('.gallery-item img'); }
+
+          function show(i) {
+            var list = items();
+            if (!list.length) return;
+            index = (i + list.length) % list.length;
+            img.src = list[index].currentSrc || list[index].src;
+            img.alt = list[index].alt;
+            count.textContent = (index + 1) + ' / ' + list.length;
+          }
+          function swap(step) {
+            img.classList.add('is-swapping');
+            setTimeout(function () { show(index + step); img.classList.remove('is-swapping'); }, 180);
+          }
+          function open(i) {
+            clearTimeout(closing);
+            last = document.activeElement;
+            show(i);
+            document.documentElement.classList.add('gallery-lightbox-lock');
+            if (!box.open) box.showModal();
+            requestAnimationFrame(function () { box.classList.add('is-open'); });
+          }
+          function close() {
+            box.classList.remove('is-open');
+            closing = setTimeout(function () {
+              box.close();
+              document.documentElement.classList.remove('gallery-lightbox-lock');
+              if (last) last.focus();
+            }, 300);
+          }
+
+          Array.prototype.forEach.call(grid.querySelectorAll('.gallery-item'), function (fig) {
+            fig.setAttribute('tabindex', '0');
+            fig.setAttribute('role', 'button');
+            fig.setAttribute('aria-label', 'Open image preview');
+          });
+          function indexOf(fig) { return Array.prototype.indexOf.call(items(), fig.querySelector('img')); }
+          grid.addEventListener('click', function (e) {
+            var fig = e.target.closest('.gallery-item');
+            if (fig) open(indexOf(fig));
+          });
+          grid.addEventListener('keydown', function (e) {
+            var fig = e.target.closest('.gallery-item');
+            if (fig && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); open(indexOf(fig)); }
+          });
+
+          box.querySelector('.gallery-lightbox-close').addEventListener('click', close);
+          box.querySelector('.gallery-lightbox-prev').addEventListener('click', function () { swap(-1); });
+          box.querySelector('.gallery-lightbox-next').addEventListener('click', function () { swap(1); });
+          // anything that isn't the photo or a button counts as "outside"
+          box.addEventListener('click', function (e) { if (e.target === box) close(); });
+          box.addEventListener('cancel', function (e) { e.preventDefault(); close(); });
+          box.addEventListener('keydown', function (e) {
+            if (e.key === 'ArrowLeft') swap(-1);
+            else if (e.key === 'ArrowRight') swap(1);
+          });
+        })();
+      </script>
     </section>
 
     <!-- =========================================================
@@ -2518,46 +2693,7 @@
               <p>Swimming pools require regular cleaning, water testing, and filtration maintenance. The frequency depends on usage, environmental conditions, and the pool’s maintenance system.</p>
             </div>
           </details>
-          <details class="faq-item" name="faq">
-            <summary>
-              <span class="faq-num" aria-hidden="true">07</span>
-              <h4>Can an existing swimming pool be renovated?</h4>
-              <span class="faq-icon" aria-hidden="true"></span>
-            </summary>
-            <div class="faq-answer">
-              <p>Yes. Depending on its condition, an existing swimming pool may be renovated through resurfacing, retiling, waterproofing, equipment upgrades, or other repairs.</p>
-            </div>
-          </details>
-          <details class="faq-item" name="faq">
-            <summary>
-              <span class="faq-num" aria-hidden="true">08</span>
-              <h4>How do I choose a swimming pool construction company?</h4>
-              <span class="faq-icon" aria-hidden="true"></span>
-            </summary>
-            <div class="faq-answer">
-              <p>Evaluate the company’s relevant project experience, design capabilities, construction specifications, quotation transparency, warranty terms, and after-sales support.</p>
-            </div>
-          </details>
-          <details class="faq-item" name="faq">
-            <summary>
-              <span class="faq-num" aria-hidden="true">09</span>
-              <h4>Can I customise my swimming pool design?</h4>
-              <span class="faq-icon" aria-hidden="true"></span>
-            </summary>
-            <div class="faq-answer">
-              <p>Customisation may include pool dimensions, shape, depth, finishes, lighting, water features, and other features based on the project’s feasibility and requirements.</p>
-            </div>
-          </details>
-          <details class="faq-item" name="faq">
-            <summary>
-              <span class="faq-num" aria-hidden="true">10</span>
-              <h4>How do I get a swimming pool construction quotation?</h4>
-              <span class="faq-icon" aria-hidden="true"></span>
-            </summary>
-            <div class="faq-answer">
-              <p>Share your project location, available space, preferred pool type, and requirements with Allure Swimming Pools to begin the consultation and estimation process.</p>
-            </div>
-          </details>
+         
         </div>
       </div>
     </section>
@@ -3098,9 +3234,9 @@
       align-self: flex-start;
       text-decoration: none;
     }
-    #footer .footer-brand-logo img { height: 58px; }
-    @media (max-width: 1024px) { #footer .footer-brand-logo img { height: 52px; } }
-    @media (max-width: 640px) { #footer .footer-brand-logo img { height: 46px; } }
+    #footer .footer-brand-logo img { height: 66px; }
+    @media (max-width: 1024px) { #footer .footer-brand-logo img { height: 62px; } }
+    @media (max-width: 640px) { #footer .footer-brand-logo img { height: 56px; } }
     #footer .footer-brand-desc {
       margin: 0;
       font-family: var(--font-display, 'Space Grotesk', system-ui, sans-serif);
