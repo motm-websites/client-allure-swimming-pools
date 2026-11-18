@@ -793,7 +793,6 @@
     /* =========================================================
        MAINTENANCE
     ========================================================= */
- 
 
 #maintenance {
   padding: var(--section-py) 0;
@@ -994,6 +993,152 @@
     transform: none;
   }
 }
+
+    /* =========================================================
+       FAQ (accordion — all rules scoped to #faq)
+    ========================================================= */
+    #faq { interpolate-size: allow-keywords; }
+    #faq .section-heading-block { margin-left: auto; margin-right: auto; text-align: center; }
+    #faq .faq-list {
+      max-width: 880px;
+      margin: 0 auto;
+      display: grid;
+      gap: 14px;
+    }
+    #faq .faq-item {
+      position: relative;
+      background: var(--brand-bg);
+      border: 1px solid var(--brand-border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      transition: border-color 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out), transform 0.35s var(--ease-out), background 0.35s var(--ease-out);
+    }
+    #faq .faq-item::before {
+      content: "";
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 3px;
+      background: linear-gradient(180deg, var(--brand-accent-2), var(--brand-accent));
+      transform: scaleY(0);
+      transform-origin: top;
+      transition: transform 0.4s var(--ease-out);
+    }
+    #faq .faq-item:hover {
+      border-color: rgba(18,59,93,0.28);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+    #faq .faq-item[open] {
+      background: linear-gradient(180deg, var(--brand-panel-alt), var(--brand-bg) 70%);
+      border-color: rgba(53,184,196,0.45);
+      box-shadow: var(--shadow-lg);
+    }
+    #faq .faq-item:hover::before,
+    #faq .faq-item[open]::before { transform: scaleY(1); }
+
+    #faq .faq-item summary {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 22px 26px;
+      cursor: pointer;
+      list-style: none;
+      user-select: none;
+    }
+    #faq .faq-item summary::-webkit-details-marker { display: none; }
+    #faq .faq-item summary:focus-visible {
+      outline: 2px solid var(--brand-accent-2);
+      outline-offset: -2px;
+      border-radius: var(--radius-md);
+    }
+    #faq .faq-num {
+      flex: none;
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--brand-accent-2);
+      min-width: 2ch;
+    }
+    #faq .faq-item h4 {
+      flex: 1;
+      margin: 0;
+      font-size: clamp(1rem, 1.4vw, 1.1rem);
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--brand-accent);
+      transition: color 0.3s ease;
+    }
+    #faq .faq-item:hover h4 { color: var(--brand-accent-hover); }
+
+    /* Plus icon that rotates into a minus */
+    #faq .faq-icon {
+      flex: none;
+      position: relative;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--brand-muted);
+      transition: background 0.35s var(--ease-out), transform 0.45s var(--ease-out);
+    }
+    #faq .faq-icon::before,
+    #faq .faq-icon::after {
+      content: "";
+      position: absolute;
+      top: 50%; left: 50%;
+      width: 14px; height: 2px;
+      margin: -1px 0 0 -7px;
+      border-radius: 2px;
+      background: var(--brand-accent);
+      transition: transform 0.45s var(--ease-out), background 0.35s ease;
+    }
+    #faq .faq-icon::after { transform: rotate(90deg); }
+    #faq .faq-item:hover .faq-icon { background: rgba(53,184,196,0.18); }
+    #faq .faq-item[open] .faq-icon { background: var(--brand-accent); transform: rotate(180deg); }
+    #faq .faq-item[open] .faq-icon::before,
+    #faq .faq-item[open] .faq-icon::after { background: #fff; }
+    #faq .faq-item[open] .faq-icon::after { transform: rotate(0deg); }
+
+    /* Smooth open/close: height animates where supported, content fades in everywhere */
+    #faq .faq-item::details-content {
+      block-size: 0;
+      overflow: hidden;
+      transition: block-size 0.45s var(--ease-out), content-visibility 0.45s allow-discrete;
+    }
+    #faq .faq-item[open]::details-content { block-size: auto; }
+    #faq .faq-answer { padding: 0 26px 24px calc(26px + 2ch + 18px); }
+    #faq .faq-item[open] .faq-answer { animation: faqReveal 0.45s var(--ease-out); }
+    #faq .faq-answer p {
+      max-width: none;
+      font-size: 0.97rem;
+      line-height: 1.75;
+    }
+    @keyframes faqReveal {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    @media (max-width: 640px) {
+      #faq .faq-list { gap: 10px; }
+      #faq .faq-item summary { gap: 12px; padding: 18px 16px; }
+      #faq .faq-icon { width: 30px; height: 30px; }
+      #faq .faq-icon::before,
+      #faq .faq-icon::after { width: 12px; margin-left: -6px; }
+      #faq .faq-answer { padding: 0 16px 20px; }
+      #faq .faq-answer p { font-size: 0.93rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #faq .faq-item,
+      #faq .faq-item::before,
+      #faq .faq-item::details-content,
+      #faq .faq-icon,
+      #faq .faq-icon::before,
+      #faq .faq-icon::after { transition: none; }
+      #faq .faq-item:hover { transform: none; }
+      #faq .faq-item[open] .faq-answer { animation: none; }
+    }
     /* =========================================================
        WHY ALLURE
     ========================================================= */
@@ -2312,47 +2457,107 @@
         <div class="section-heading-block reveal">
           <h2 id="faq-heading">Frequently Asked Questions</h2>
         </div>
-        <div class="maintenance-tasks reveal">
-          <div class="maintenance-task">
-            <h4>How much does it cost to build a swimming pool?</h4>
-            <p>Swimming pool construction costs depend on the pool’s size, design, construction method, materials, filtration system, and additional features. A site assessment and project-specific quotation can help determine the estimated cost.</p>
-          </div>
-          <div class="maintenance-task">
-            <h4>How long does it take to construct a swimming pool?</h4>
-            <p>The construction timeline depends on the pool type, project size, site conditions, design complexity, and finishing requirements. The timeline should be confirmed after project planning.</p>
-          </div>
-          <div class="maintenance-task">
-            <h4>Which swimming pool is best for a residential property?</h4>
-            <p>The best swimming pool depends on the available space, intended use, budget, and architectural style. Residential options include compact pools, rectangular pools, infinity pools, and custom-designed pools.</p>
-          </div>
-          <div class="maintenance-task">
-            <h4>Can I construct a swimming pool on my rooftop?</h4>
-            <p>Rooftop swimming pools may be possible if the building can safely support the additional structural and water loads. A structural assessment and appropriate engineering design are essential.</p>
-          </div>
-          <div class="maintenance-task">
-            <h4>What is the best construction method for a swimming pool?</h4>
-            <p>The appropriate construction method depends on the project requirements, site conditions, design, and budget. Concrete, fibreglass, and prefabricated pool systems each have different considerations.</p>
-          </div>
-          <div class="maintenance-task">
-            <h4>How often should a swimming pool be cleaned?</h4>
-            <p>Swimming pools require regular cleaning, water testing, and filtration maintenance. The frequency depends on usage, environmental conditions, and the pool’s maintenance system.</p>
-          </div>
-          <div class="maintenance-task">
-            <h4>Can an existing swimming pool be renovated?</h4>
-            <p>Yes. Depending on its condition, an existing swimming pool may be renovated through resurfacing, retiling, waterproofing, equipment upgrades, or other repairs.</p>
-          </div>
-          <div class="maintenance-task">
-            <h4>How do I choose a swimming pool construction company?</h4>
-            <p>Evaluate the company’s relevant project experience, design capabilities, construction specifications, quotation transparency, warranty terms, and after-sales support.</p>
-          </div>
-          <div class="maintenance-task">
-            <h4>Can I customise my swimming pool design?</h4>
-            <p>Customisation may include pool dimensions, shape, depth, finishes, lighting, water features, and other features based on the project’s feasibility and requirements.</p>
-          </div>
-          <div class="maintenance-task">
-            <h4>How do I get a swimming pool construction quotation?</h4>
-            <p>Share your project location, available space, preferred pool type, and requirements with Allure Swimming Pools to begin the consultation and estimation process.</p>
-          </div>
+        <div class="faq-list reveal">
+          <details class="faq-item" name="faq">
+            <summary>
+              <span class="faq-num" aria-hidden="true">01</span>
+              <h4>How much does it cost to build a swimming pool?</h4>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer">
+              <p>Swimming pool construction costs depend on the pool’s size, design, construction method, materials, filtration system, and additional features. A site assessment and project-specific quotation can help determine the estimated cost.</p>
+            </div>
+          </details>
+          <details class="faq-item" name="faq">
+            <summary>
+              <span class="faq-num" aria-hidden="true">02</span>
+              <h4>How long does it take to construct a swimming pool?</h4>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer">
+              <p>The construction timeline depends on the pool type, project size, site conditions, design complexity, and finishing requirements. The timeline should be confirmed after project planning.</p>
+            </div>
+          </details>
+          <details class="faq-item" name="faq">
+            <summary>
+              <span class="faq-num" aria-hidden="true">03</span>
+              <h4>Which swimming pool is best for a residential property?</h4>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer">
+              <p>The best swimming pool depends on the available space, intended use, budget, and architectural style. Residential options include compact pools, rectangular pools, infinity pools, and custom-designed pools.</p>
+            </div>
+          </details>
+          <details class="faq-item" name="faq">
+            <summary>
+              <span class="faq-num" aria-hidden="true">04</span>
+              <h4>Can I construct a swimming pool on my rooftop?</h4>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer">
+              <p>Rooftop swimming pools may be possible if the building can safely support the additional structural and water loads. A structural assessment and appropriate engineering design are essential.</p>
+            </div>
+          </details>
+          <details class="faq-item" name="faq">
+            <summary>
+              <span class="faq-num" aria-hidden="true">05</span>
+              <h4>What is the best construction method for a swimming pool?</h4>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer">
+              <p>The appropriate construction method depends on the project requirements, site conditions, design, and budget. Concrete, fibreglass, and prefabricated pool systems each have different considerations.</p>
+            </div>
+          </details>
+          <details class="faq-item" name="faq">
+            <summary>
+              <span class="faq-num" aria-hidden="true">06</span>
+              <h4>How often should a swimming pool be cleaned?</h4>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer">
+              <p>Swimming pools require regular cleaning, water testing, and filtration maintenance. The frequency depends on usage, environmental conditions, and the pool’s maintenance system.</p>
+            </div>
+          </details>
+          <details class="faq-item" name="faq">
+            <summary>
+              <span class="faq-num" aria-hidden="true">07</span>
+              <h4>Can an existing swimming pool be renovated?</h4>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer">
+              <p>Yes. Depending on its condition, an existing swimming pool may be renovated through resurfacing, retiling, waterproofing, equipment upgrades, or other repairs.</p>
+            </div>
+          </details>
+          <details class="faq-item" name="faq">
+            <summary>
+              <span class="faq-num" aria-hidden="true">08</span>
+              <h4>How do I choose a swimming pool construction company?</h4>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer">
+              <p>Evaluate the company’s relevant project experience, design capabilities, construction specifications, quotation transparency, warranty terms, and after-sales support.</p>
+            </div>
+          </details>
+          <details class="faq-item" name="faq">
+            <summary>
+              <span class="faq-num" aria-hidden="true">09</span>
+              <h4>Can I customise my swimming pool design?</h4>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer">
+              <p>Customisation may include pool dimensions, shape, depth, finishes, lighting, water features, and other features based on the project’s feasibility and requirements.</p>
+            </div>
+          </details>
+          <details class="faq-item" name="faq">
+            <summary>
+              <span class="faq-num" aria-hidden="true">10</span>
+              <h4>How do I get a swimming pool construction quotation?</h4>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer">
+              <p>Share your project location, available space, preferred pool type, and requirements with Allure Swimming Pools to begin the consultation and estimation process.</p>
+            </div>
+          </details>
         </div>
       </div>
     </section>
@@ -2665,7 +2870,7 @@
 
           // FAQ
           heading('#faq');
-          reveal(q('#faq .maintenance-task'), { opacity: 0, y: 40, z: -60, rotationX: -12 }, { stagger: 0.06, duration: 0.85 });
+          reveal(q('#faq .faq-item'), { opacity: 0, y: 40, z: -60, rotationX: -12 }, { stagger: 0.06, duration: 0.85 });
 
           // G. Contact form (fields and behaviour untouched)
           var fi = one('#enquiry-form .form-intro');
