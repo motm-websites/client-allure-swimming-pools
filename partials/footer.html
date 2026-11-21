@@ -120,6 +120,38 @@
       width: 16px;
       height: 16px;
     }
+    #footer .footer-social {
+      display: flex;
+      gap: 0.75rem;
+    }
+    #footer .footer-social a {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--brand-accent, #123b5d);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(18,59,93,0.18);
+      transition: background 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    #footer .footer-social svg {
+      width: 18px;
+      height: 18px;
+    }
+    #footer .footer-social a:hover,
+    #footer .footer-social a:focus-visible {
+      background: var(--brand-accent-2, #35b8c4);
+      color: var(--brand-accent, #123b5d);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 18px rgba(53,184,196,0.35);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #footer .footer-social a { transition: none; }
+      #footer .footer-social a:hover,
+      #footer .footer-social a:focus-visible { transform: none; }
+    }
     #footer .footer-contact-text {
       display: flex;
       flex-direction: column;
@@ -215,6 +247,17 @@
           <img src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/allure-swimming-pools.png" alt="Allure Swimming Pools logo" width="443" height="308" style="width:auto;object-fit:contain;display:block" loading="lazy">
         </a>
         <p class="footer-brand-desc">Your Vision. Your Space. Your Swimming Pool.</p>
+        <div class="footer-social">
+          <a href="https://www.instagram.com/alluremodularswimmingpools/" target="_blank" rel="noopener noreferrer" aria-label="Allure Swimming Pools on Instagram (opens in a new tab)">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.25" fill="currentColor"/></svg>
+          </a>
+          <a href="https://www.linkedin.com/company/allure-modular-swimming-pools" target="_blank" rel="noopener noreferrer" aria-label="Allure Swimming Pools on LinkedIn (opens in a new tab)">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M5.1 3.2a2.15 2.15 0 1 1 0 4.3 2.15 2.15 0 0 1 0-4.3zM3.25 9.2h3.7V21h-3.7zM9.3 9.2h3.55v1.62h.05c.5-.94 1.71-1.93 3.52-1.93 3.76 0 4.45 2.47 4.45 5.69V21h-3.7v-5.73c0-1.37-.03-3.13-1.9-3.13-1.91 0-2.2 1.49-2.2 3.03V21H9.3z"/></svg>
+          </a>
+          <a href="https://www.facebook.com/profile.php?id=61596552727827" target="_blank" rel="noopener noreferrer" aria-label="Allure Swimming Pools on Facebook (opens in a new tab)">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M13.6 21.5v-8.2h2.75l.42-3.2H13.6V8.05c0-.93.26-1.56 1.59-1.56h1.7V3.63c-.3-.04-1.3-.13-2.47-.13-2.45 0-4.12 1.5-4.12 4.24v2.36H7.53v3.2h2.77v8.2z"/></svg>
+          </a>
+        </div>
       </div>
 
       <div class="footer-nav-col">
