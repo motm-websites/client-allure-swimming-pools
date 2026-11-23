@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- 404s are served at any URL depth: resolve assets and the shared header/footer #links from the site root -->
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page Not Found | Allure Swimming Pools</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#123b5d">
+
+  <link rel="icon" type="image/png" href="assets/allure-swimming-pool-favicon.png">
+  <link rel="apple-touch-icon" href="assets/Allure%20Fevicon-02-01.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="image" href="assets/Luxary.webp" type="image/webp" fetchpriority="high">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* Same tokens and reset as index.html, so the shared header/footer render identically */
+    :root {
+      --brand-bg: #ffffff;
+      --brand-fg: #111111;
+      --brand-accent: #123b5d;
+      --brand-accent-2: #35b8c4;
+      --brand-accent-hover: #0e2e49;
+      --brand-border: rgba(18,59,93,0.14);
+      --brand-panel: #f4f7fa;
+      --text-secondary: #4a5568;
+      --font-display: 'Space Grotesk', system-ui, sans-serif;
+      --font-body: 'Inter', system-ui, sans-serif;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --radius-sm: 6px;
+      --nav-h: 68px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { overflow-x: clip; font-size: 16px; }
+
+    body {
+      background: var(--brand-panel);
+      color: var(--brand-fg);
+      font-family: var(--font-body);
+      line-height: 1.65;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img, svg, video { max-width: 100%; height: auto; display: block; }
+    a { color: inherit; text-decoration: none; }
+    ul, ol { list-style: none; }
+    button { cursor: pointer; border: none; background: none; font: inherit; }
+
+    /* =========================================================
+       404 HERO
+    ========================================================= */
+    .nf {
+      position: relative;
+      margin-top: var(--nav-h); /* sits below the fixed header so its dark links stay readable */
+      min-height: calc(100vh - var(--nav-h));
+      min-height: calc(100svh - var(--nav-h));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: var(--brand-accent);
+      isolation: isolate;
+    }
+
+    .nf-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      object-fit: cover;
+      object-position: center 62%;
+      z-index: -2;
+      animation: nfZoom 2.4s var(--ease-out) backwards;
+    }
+
+    /* deep-water scrim: navy at the edges, lighter through the middle where the pool sits */
+    .nf-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(ellipse 70% 60% at 50% 45%, rgba(18,59,93,0.48) 0%, rgba(18,59,93,0.74) 70%),
+        linear-gradient(180deg, rgba(14,46,73,0.35) 0%, rgba(14,46,73,0.65) 100%);
+    }
+
+    .nf-content {
+      width: 100%;
+      max-width: 760px;
+      padding: clamp(56px, 9vh, 110px) clamp(20px, 5vw, 60px) clamp(110px, 16vh, 170px);
+      text-align: center;
+      color: #fff;
+    }
+
+    .nf-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--brand-accent-2);
+      margin-bottom: 8px;
+    }
+    .nf-kicker::before,
+    .nf-kicker::after {
+      content: '';
+      width: 28px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--brand-accent-2);
+    }
+
+    .nf-code {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(7.5rem, 30vw, 15.5rem);
+      line-height: 0.92;
+      letter-spacing: -0.05em;
+      margin: 0 auto 18px;
+      max-width: none;
+      /* water fill: bright surface fading into pool aqua */
+      background: linear-gradient(180deg, #ffffff 30%, #bfeef2 62%, var(--brand-accent-2) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 10px 30px rgba(8,30,48,0.45));
+    }
+
+    .nf h1 {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 3.6vw, 2.6rem);
+      font-weight: 700;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      color: #fff;
+      margin-bottom: 16px;
+      text-wrap: balance;
+      text-shadow: 0 2px 20px rgba(0,0,0,0.25);
+    }
+
+    .nf-lede {
+      font-size: clamp(1rem, 1.4vw, 1.1rem);
+      line-height: 1.72;
+      color: rgba(255,255,255,0.88);
+      max-width: 52ch;
+      margin: 0 auto 36px;
+    }
+
+    .nf-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .nf-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 50px;
+      padding: 14px 28px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: background 0.22s var(--ease-out), color 0.22s var(--ease-out), border-color 0.22s var(--ease-out), transform 0.22s var(--ease-out), box-shadow 0.22s var(--ease-out);
+    }
+    .nf-btn svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      transition: transform 0.22s var(--ease-out);
+    }
+
+    .nf-btn-primary {
+      background: #ffffff;
+      color: var(--brand-accent);
+      box-shadow: 0 6px 20px rgba(8,30,48,0.28);
+    }
+    .nf-btn-primary:hover,
+    .nf-btn-primary:focus-visible {
+      background: var(--brand-accent-2);
+      color: var(--brand-accent);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(53,184,196,0.40);
+    }
+    .nf-btn-primary:hover svg,
+    .nf-btn-primary:focus-visible svg { transform: translateX(-3px); }
+
+    .nf-btn:focus-visible {
+      outline: 2px solid var(--brand-accent-2);
+      outline-offset: 3px;
+    }
+
+    /* soft water-surface edge that flows into the footer panel colour */
+    .nf-wave {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      width: 100%;
+      max-width: none;
+      height: clamp(48px, 7vw, 96px);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* =========================================================
+       ENTRANCE (subtle, once)
+    ========================================================= */
+    @keyframes nfZoom { from { transform: scale(1.08); } to { transform: scale(1); } }
+    @keyframes nfRise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+
+    .nf-content > *,
+    .nf-actions > * { animation: nfRise 0.9s var(--ease-out) backwards; }
+    .nf-content > .nf-actions { animation: none; }
+    .nf-content > :nth-child(1) { animation-delay: 0.15s; }
+    .nf-content > :nth-child(2) { animation-delay: 0.25s; }
+    .nf-content > :nth-child(3) { animation-delay: 0.4s; }
+    .nf-content > :nth-child(4) { animation-delay: 0.5s; }
+    .nf-actions > :nth-child(1) { animation-delay: 0.62s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .nf-bg,
+      .nf-content > *,
+      .nf-actions > * { animation: none; }
+      .nf-btn,
+      .nf-btn svg { transition: none; }
+      .nf-btn:hover,
+      .nf-btn:focus-visible,
+      .nf-btn:hover svg,
+      .nf-btn:focus-visible svg { transform: none; }
+    }
+
+    @media (max-width: 640px) {
+      .nf-bg { object-position: 40% 62%; }
+      .nf-actions { flex-direction: column; align-items: stretch; max-width: 280px; margin: 0 auto; }
+    }
+  </style>
+</head>
+<body>
+  <main class="nf" id="main">
+    <img class="nf-bg" src="assets/Luxary.webp" alt="Infinity-edge swimming pool overlooking the sea at dusk" width="1600" height="1066" fetchpriority="high" decoding="async">
+    <div class="nf-scrim" aria-hidden="true"></div>
+
+    <div class="nf-content">
+      <p class="nf-kicker">Page Not Found</p>
+      <p class="nf-code" aria-hidden="true">404</p>
+      <h1>Oops! This Page Has Gone Out of Sight.</h1>
+      <p class="nf-lede">The page you're looking for may have been moved, removed, or is temporarily unavailable.</p>
+      <div class="nf-actions">
+        <a href="/" class="nf-btn nf-btn-primary">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          Back to Home
+        </a>
+      </div>
+    </div>
+
+    <svg class="nf-wave" aria-hidden="true" viewBox="0 0 1440 96" preserveAspectRatio="none">
+      <path d="M0 52 C 180 20 360 20 540 46 S 900 84 1080 56 S 1350 22 1440 40 V96 H0 Z" fill="#35b8c4" opacity="0.28"/>
+      <path d="M0 64 C 200 38 400 40 600 62 S 960 92 1160 66 S 1380 44 1440 56 V96 H0 Z" fill="#f4f7fa"/>
+    </svg>
+  </main>
+</body>
+</html>
