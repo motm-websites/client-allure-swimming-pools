@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://allureswimmingpools.in/sitemap.xml
+Sitemap: https://allureswimmingpools.in/pseo-sitemap.xml
