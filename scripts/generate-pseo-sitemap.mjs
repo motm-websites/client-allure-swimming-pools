@@ -21,7 +21,9 @@ function pageEntry(file, html) {
 
   // lastmod from the page's own JSON-LD: prefer dateModified, fall back to datePublished
   const date = html.match(/"dateModified"\s*:\s*"([^"]+)"/)?.[1] || html.match(/"datePublished"\s*:\s*"([^"]+)"/)?.[1];
-  const lastmod = date && !isNaN(Date.parse(date)) ? new Date(date).toISOString() : null;
+  // keep the calendar date as written (YYYY-MM-DD); no Date() round-trip, so no timezone shift
+  const ymd = date?.match(/^\d{4}-\d{2}-\d{2}/)?.[0];
+  const lastmod = ymd && !isNaN(Date.parse(ymd)) ? ymd : null;
   return { loc, lastmod };
 }
 
