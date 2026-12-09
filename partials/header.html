@@ -1,5 +1,8 @@
 <nav id="nav">
   <style>
+    html {
+      scroll-padding-top: 76px;
+    }
     #nav {
       position: fixed;
       top: 0;
@@ -213,16 +216,16 @@
     </a>
 
     <ul class="nav-links" role="list">
-      <li><a href="#who-we-serve">Problem Statement</a></li>
-      <li><a href="#pool-types">Pool Types</a></li>
-      <li><a href="#cost-factors">Cost Factors</a></li>
-      <li><a href="#maintenance">Maintenance</a></li>
-      <li><a href="#why-allure">Why Choose Allure</a></li>
-      <li><a href="#gallery">Gallery</a></li>
-      <li><a href="#faq">FAQ</a></li>
+      <li><a href="/#who-we-serve">Problem Statement</a></li>
+      <li><a href="/#pool-types">Pool Types</a></li>
+      <li><a href="/#cost-factors">Cost Factors</a></li>
+      <li><a href="/#maintenance">Maintenance</a></li>
+      <li><a href="/#why-allure">Why Choose Allure</a></li>
+      <li><a href="/#gallery">Gallery</a></li>
+      <li><a href="/#faq">FAQ</a></li>
     </ul>
 
-    <a href="#enquiry-form" class="nav-cta">Request a Free Consultation</a>
+    <a href="/#enquiry-form" class="nav-cta">Request a Free Consultation</a>
 
     <button class="nav-hamburger" aria-label="Toggle navigation menu" aria-expanded="false" id="nav-hamburger-btn">
       <span></span>
@@ -232,14 +235,14 @@
   </div>
 
   <div class="nav-mobile-panel" id="nav-mobile-panel" role="dialog" aria-label="Mobile navigation">
-    <a href="#who-we-serve">Problem Statement</a>
-    <a href="#pool-types">Pool Types</a>
-    <a href="#cost-factors">Cost Factors</a>
-    <a href="#maintenance">Maintenance</a>
-    <a href="#why-allure">Why Choose Allure</a>
-    <a href="#gallery">Gallery</a>
-    <a href="#faq">FAQ</a>
-    <a href="#enquiry-form" class="nav-mobile-cta">Request a Free Consultation</a>
+    <a href="/#who-we-serve">Problem Statement</a>
+    <a href="/#pool-types">Pool Types</a>
+    <a href="/#cost-factors">Cost Factors</a>
+    <a href="/#maintenance">Maintenance</a>
+    <a href="/#why-allure">Why Choose Allure</a>
+    <a href="/#gallery">Gallery</a>
+    <a href="/#faq">FAQ</a>
+    <a href="/#enquiry-form" class="nav-mobile-cta">Request a Free Consultation</a>
   </div>
 
   <script>
@@ -287,8 +290,9 @@
         var sections = [];
         navLinks.forEach(function (link) {
           var href = link.getAttribute('href');
-          if (href && href.startsWith('#')) {
-            var el = document.querySelector(href);
+          var hashIdx = href ? href.indexOf('#') : -1;
+          if (hashIdx !== -1) {
+            var el = document.getElementById(href.slice(hashIdx + 1));
             if (el) sections.push({ link: link, el: el });
           }
         });
@@ -309,9 +313,11 @@
         }
 
         // Smooth scroll for all anchor links in nav
-        document.querySelectorAll('#nav a[href^="#"]').forEach(function (a) {
+        document.querySelectorAll('#nav a[href^="#"], #nav a[href^="/#"]').forEach(function (a) {
           a.addEventListener('click', function (e) {
-            var target = document.querySelector(a.getAttribute('href'));
+            var href = a.getAttribute('href');
+            var hashIdx = href.indexOf('#');
+            var target = hashIdx === -1 ? null : document.getElementById(href.slice(hashIdx + 1));
             if (target) {
               e.preventDefault();
               target.scrollIntoView({ behavior: 'smooth', block: 'start' });
