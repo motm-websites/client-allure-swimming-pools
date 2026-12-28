@@ -1,0 +1,60 @@
+# Runs after every push that can change the site: protects published guides, brings new guides up to
+# standard, rebuilds the guide lists, sitemaps and llms.txt, and commits the result.
+name: Site Pipeline
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'pseo-pages/**'
+      - 'partials/**'
+      - 'assets/**'
+      - 'index.html'
+      - 'scripts/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: site-pipeline
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # Commits made with the built-in token do not start a new run; this line is a second safety.
+    if: github.actor != 'github-actions[bot]'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Build
+        run: |
+          echo "GUARDED=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+          node scripts/guard-pseo.mjs
+          node scripts/normalize-pseo.mjs
+          node scripts/build-site.mjs
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+
+      - name: Commit if something changed
+        run: |
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nothing to commit"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          # guard-pseo.mjs reads this trailer to know which commits have already been checked
+          git commit -m "chore: site pipeline" -m "guarded-through: $GUARDED"
+          git pull --rebase origin main
+          git push origin HEAD:main
