@@ -250,7 +250,341 @@
   </style>
 </head>
 <body>
-  <main class="nf" id="main">
+<!-- lpb-header:start — edit partials/header.html, not this block -->
+<nav id="nav">
+  <style>
+    html {
+      scroll-padding-top: 76px;
+    }
+    #nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: transparent;
+      transition: background 0.4s ease, box-shadow 0.4s ease, backdrop-filter 0.4s ease;
+    }
+    #nav.scrolled {
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 1px 0 rgba(18,59,93,0.10), 0 4px 24px rgba(18,59,93,0.07);
+    }
+    #nav .nav-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+    #nav .nav-logo {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+      text-decoration: none;
+      color: var(--brand-fg, #111111);
+      font-family: var(--font-display, 'Space Grotesk', system-ui, sans-serif);
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    /* logo size: header and footer share 66 / 62 / 56px heights (header bar is 68px) */
+    #nav .nav-logo img { height: 66px; }
+    @media (max-width: 1024px) { #nav .nav-logo img { height: 62px; } }
+    @media (max-width: 640px) { #nav .nav-logo img { height: 56px; } }
+    #nav .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      flex: 1;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    #nav .nav-links li {
+      position: relative;
+    }
+    #nav .nav-links a {
+      display: block;
+      padding: 0.35rem 0.7rem;
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--brand-fg, #111111);
+      text-decoration: none;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      opacity: 0.75;
+      transition: opacity 0.2s ease, color 0.2s ease;
+    }
+    #nav .nav-links a:hover,
+    #nav .nav-links a.active {
+      opacity: 1;
+      color: var(--brand-accent, #123b5d);
+    }
+    #nav .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.55rem 1.3rem;
+      background: var(--brand-accent, #123b5d);
+      color: #ffffff;
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      text-decoration: none;
+      border-radius: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    #nav .nav-cta:hover {
+      background: var(--brand-accent-2, #35b8c4);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 16px rgba(53,184,196,0.3);
+    }
+    #nav .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
+      width: 40px;
+      height: 40px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      flex-shrink: 0;
+    }
+    #nav .nav-hamburger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--brand-fg, #111111);
+      border-radius: 2px;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+    #nav .nav-hamburger.open span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+    #nav .nav-hamburger.open span:nth-child(2) {
+      opacity: 0;
+    }
+    #nav .nav-hamburger.open span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+    #nav .nav-mobile-panel {
+      display: none;
+      position: fixed;
+      top: 68px;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(255,255,255,0.98);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      z-index: 999;
+      overflow-y: auto;
+      padding: 1.5rem 2rem 3rem;
+      flex-direction: column;
+      gap: 0;
+      transform: translateY(-8px);
+      opacity: 0;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+      pointer-events: none;
+    }
+    #nav .nav-mobile-panel.open {
+      display: flex;
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+    #nav .nav-mobile-panel a {
+      display: block;
+      padding: 0.9rem 0;
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--brand-fg, #111111);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(18,59,93,0.08);
+      transition: color 0.2s ease, padding-left 0.2s ease;
+    }
+    #nav .nav-mobile-panel a:hover {
+      color: var(--brand-accent, #123b5d);
+      padding-left: 0.5rem;
+    }
+    #nav .nav-mobile-panel .nav-mobile-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2rem;
+      padding: 0.85rem 2rem;
+      background: var(--brand-accent, #123b5d);
+      color: #ffffff;
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 8px;
+      border-bottom: none;
+      text-align: center;
+      transition: background 0.2s ease;
+    }
+    #nav .nav-mobile-panel .nav-mobile-cta:hover {
+      background: var(--brand-accent-2, #35b8c4);
+      padding-left: 2rem;
+    }
+    @media (max-width: 1100px) {
+      #nav .nav-links {
+        gap: 0;
+      }
+      #nav .nav-links a {
+        padding: 0.35rem 0.5rem;
+        font-size: 0.74rem;
+      }
+    }
+    @media (max-width: 900px) {
+      #nav .nav-links,
+      #nav .nav-cta {
+        display: none;
+      }
+      #nav .nav-hamburger {
+        display: flex;
+      }
+    }
+  </style>
+
+  <div class="nav-inner">
+    <a href="/" class="nav-logo" aria-label="Allure Swimming Pools home">
+      <img src="/assets/allure-logo.png" alt="Allure Swimming Pools logo" width="443" height="308" style="width:auto;object-fit:contain;display:block" decoding="async">
+    </a>
+
+    <ul class="nav-links" role="list">
+      <li><a href="/#who-we-serve">Problem Statement</a></li>
+      <li><a href="/#pool-types">Pool Types</a></li>
+      <li><a href="/#cost-factors">Cost Factors</a></li>
+      <li><a href="/#maintenance">Maintenance</a></li>
+      <li><a href="/#why-allure">Why Choose Allure</a></li>
+      <li><a href="/#gallery">Gallery</a></li>
+      <li><a href="/pseo-pages/">Guides</a></li>
+      <li><a href="/#faq">FAQ</a></li>
+    </ul>
+
+    <a href="/#enquiry-form" class="nav-cta">Request a Free Consultation</a>
+
+    <button class="nav-hamburger" aria-label="Toggle navigation menu" aria-expanded="false" id="nav-hamburger-btn">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+
+  <div class="nav-mobile-panel" id="nav-mobile-panel" role="dialog" aria-label="Mobile navigation">
+    <a href="/#who-we-serve">Problem Statement</a>
+    <a href="/#pool-types">Pool Types</a>
+    <a href="/#cost-factors">Cost Factors</a>
+    <a href="/#maintenance">Maintenance</a>
+    <a href="/#why-allure">Why Choose Allure</a>
+    <a href="/#gallery">Gallery</a>
+    <a href="/pseo-pages/">Guides</a>
+    <a href="/#faq">FAQ</a>
+    <a href="/#enquiry-form" class="nav-mobile-cta">Request a Free Consultation</a>
+  </div>
+
+  <script>
+    (function () {
+      try {
+        var nav = document.getElementById('nav');
+        var hamburgerBtn = document.getElementById('nav-hamburger-btn');
+        var mobilePanel = document.getElementById('nav-mobile-panel');
+        var mobileOpen = false;
+
+        // Scroll-based nav background
+        function onNavScroll() {
+          if (window.scrollY > 24) {
+            nav.classList.add('scrolled');
+          } else {
+            nav.classList.remove('scrolled');
+          }
+        }
+        window.addEventListener('scroll', onNavScroll, { passive: true });
+        onNavScroll();
+
+        // Hamburger toggle
+        if (hamburgerBtn && mobilePanel) {
+          hamburgerBtn.addEventListener('click', function () {
+            mobileOpen = !mobileOpen;
+            hamburgerBtn.classList.toggle('open', mobileOpen);
+            hamburgerBtn.setAttribute('aria-expanded', mobileOpen ? 'true' : 'false');
+            mobilePanel.classList.toggle('open', mobileOpen);
+          });
+
+          // Close on mobile link click
+          var mobileLinks = mobilePanel.querySelectorAll('a');
+          mobileLinks.forEach(function (link) {
+            link.addEventListener('click', function () {
+              mobileOpen = false;
+              hamburgerBtn.classList.remove('open');
+              hamburgerBtn.setAttribute('aria-expanded', 'false');
+              mobilePanel.classList.remove('open');
+            });
+          });
+        }
+
+        // Active state by scroll position
+        var navLinks = document.querySelectorAll('#nav .nav-links a');
+        var sections = [];
+        navLinks.forEach(function (link) {
+          var href = link.getAttribute('href');
+          var hashIdx = href ? href.indexOf('#') : -1;
+          if (hashIdx !== -1) {
+            var el = document.getElementById(href.slice(hashIdx + 1));
+            if (el) sections.push({ link: link, el: el });
+          }
+        });
+
+        function updateActive() {
+          var scrollY = window.scrollY + 100;
+          var current = null;
+          sections.forEach(function (s) {
+            if (s.el.offsetTop <= scrollY) current = s;
+          });
+          navLinks.forEach(function (l) { l.classList.remove('active'); });
+          if (current) current.link.classList.add('active');
+        }
+
+        if (sections.length > 0) {
+          window.addEventListener('scroll', updateActive, { passive: true });
+          updateActive();
+        }
+
+        // Smooth scroll for all anchor links in nav
+        document.querySelectorAll('#nav a[href^="#"], #nav a[href^="/#"]').forEach(function (a) {
+          a.addEventListener('click', function (e) {
+            var href = a.getAttribute('href');
+            var hashIdx = href.indexOf('#');
+            var target = hashIdx === -1 ? null : document.getElementById(href.slice(hashIdx + 1));
+            if (target) {
+              e.preventDefault();
+              target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+          });
+        });
+      } catch (e) {}
+    })();
+  </script>
+</nav>
+<!-- lpb-header:end -->
+<main class="nf" id="main">
     <img class="nf-bg" src="assets/Luxary.webp" alt="Infinity-edge swimming pool overlooking the sea at dusk" width="1600" height="1066" fetchpriority="high" decoding="async">
     <div class="nf-scrim" aria-hidden="true"></div>
 
@@ -272,5 +606,326 @@
       <path d="M0 64 C 200 38 400 40 600 62 S 960 92 1160 66 S 1380 44 1440 56 V96 H0 Z" fill="#f4f7fa"/>
     </svg>
   </main>
+<!-- lpb-footer:start — edit partials/footer.html, not this block -->
+<footer id="footer">
+  <style>
+    #footer {
+      position: relative;
+      background: var(--brand-panel, #f4f7fa);
+      color: var(--text-secondary, #4a5568);
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+      border-top: 1px solid var(--brand-border, rgba(18,59,93,0.14));
+    }
+    /* brand accent bar: navy to aqua */
+    #footer::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--brand-accent, #123b5d), var(--brand-accent-2, #35b8c4));
+    }
+    #footer .footer-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 4.5rem 2rem 2rem;
+    }
+    #footer .footer-top {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+      gap: 3rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid var(--brand-border, rgba(18,59,93,0.14));
+    }
+    #footer .footer-brand {
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+    #footer .footer-brand-logo {
+      display: inline-flex;
+      align-items: center;
+      align-self: flex-start;
+      text-decoration: none;
+    }
+    #footer .footer-brand-logo img { height: 66px; }
+    @media (max-width: 1024px) { #footer .footer-brand-logo img { height: 62px; } }
+    @media (max-width: 640px) { #footer .footer-brand-logo img { height: 56px; } }
+    #footer .footer-brand-desc {
+      margin: 0;
+      font-family: var(--font-display, 'Space Grotesk', system-ui, sans-serif);
+      font-size: 1rem;
+      font-weight: 500;
+      line-height: 1.5;
+      color: var(--brand-accent, #123b5d);
+      max-width: 26ch;
+    }
+    #footer h3 {
+      font-family: var(--font-display, 'Space Grotesk', system-ui, sans-serif);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--brand-accent, #123b5d);
+      margin: 0 0 1.25rem;
+      padding-bottom: 0.6rem;
+      position: relative;
+    }
+    #footer h3::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 28px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--brand-accent-2, #35b8c4);
+    }
+    #footer .footer-nav-col ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+    #footer .footer-nav-col ul li a,
+    #footer .footer-contact-link {
+      font-size: 0.9rem;
+      line-height: 1.4;
+      color: var(--text-secondary, #4a5568);
+      text-decoration: none;
+      text-underline-offset: 4px;
+      text-decoration-thickness: 2px;
+      transition: color 0.2s ease;
+    }
+    #footer .footer-nav-col ul li a:hover,
+    #footer .footer-nav-col ul li a:focus-visible,
+    #footer .footer-contact-item:hover .footer-contact-link,
+    #footer .footer-contact-item:focus-visible .footer-contact-link {
+      color: var(--brand-accent, #123b5d);
+      text-decoration-line: underline;
+      text-decoration-color: var(--brand-accent-2, #35b8c4);
+    }
+    #footer .footer-contact-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.9rem; }
+    #footer .footer-contact-item {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+      gap: 0.75rem;
+    }
+    #footer .footer-contact-icon {
+      flex-shrink: 0;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--brand-bg, #ffffff);
+      border: 1px solid var(--brand-border, rgba(18,59,93,0.14));
+      color: var(--brand-accent, #123b5d);
+    }
+    #footer .footer-contact-icon svg {
+      width: 16px;
+      height: 16px;
+    }
+    #footer .footer-social {
+      display: flex;
+      gap: 0.75rem;
+    }
+    #footer .footer-social a {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--brand-accent, #123b5d);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(18,59,93,0.18);
+      transition: background 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    #footer .footer-social svg {
+      width: 18px;
+      height: 18px;
+    }
+    #footer .footer-social a:hover,
+    #footer .footer-social a:focus-visible {
+      background: var(--brand-accent-2, #35b8c4);
+      color: var(--brand-accent, #123b5d);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 18px rgba(53,184,196,0.35);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #footer .footer-social a { transition: none; }
+      #footer .footer-social a:hover,
+      #footer .footer-social a:focus-visible { transform: none; }
+    }
+    #footer .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding-top: 1.75rem;
+    }
+    #footer .footer-copy {
+      margin: 0;
+      font-size: 0.82rem;
+      color: var(--text-secondary, #4a5568);
+      line-height: 1.5;
+    }
+    #footer .footer-copy a { color: var(--brand-accent, #123b5d); text-decoration: underline; text-underline-offset: 3px; }
+    #footer .footer-cta-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.7rem 1.5rem;
+      background: var(--brand-accent, #123b5d);
+      border: 1px solid var(--brand-accent, #123b5d);
+      color: #ffffff;
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 6px;
+      letter-spacing: 0.02em;
+      transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    #footer .footer-cta-link:hover,
+    #footer .footer-cta-link:focus-visible {
+      background: var(--brand-accent-hover, #0e2e49);
+      border-color: var(--brand-accent-hover, #0e2e49);
+      box-shadow: 0 4px 16px rgba(53,184,196,0.3);
+    }
+    #footer a:focus-visible {
+      outline: 2px solid var(--brand-accent-2, #35b8c4);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+    @media (max-width: 1024px) {
+      #footer .footer-top {
+        grid-template-columns: minmax(0,0.8fr) minmax(0,1fr) minmax(0,1.3fr);
+        gap: 2.5rem;
+      }
+      #footer .footer-brand {
+        grid-column: 1 / -1;
+      }
+    }
+    @media (max-width: 640px) {
+      #footer .footer-inner {
+        padding: 3.5rem 1.25rem 1.75rem;
+      }
+      #footer .footer-top {
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem 1.5rem;
+      }
+      #footer .footer-contact-col {
+        grid-column: 1 / -1;
+      }
+      #footer .footer-bottom {
+        flex-direction: column-reverse;
+        align-items: stretch;
+        text-align: center;
+      }
+    }
+    @media (max-width: 380px) {
+      #footer .footer-top {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="/" class="footer-brand-logo" aria-label="Allure Swimming Pools home">
+          <img src="/assets/allure-logo.png" alt="Allure Swimming Pools logo" width="443" height="308" style="width:auto;object-fit:contain;display:block" loading="lazy">
+        </a>
+        <p class="footer-brand-desc">Your Vision. Your Space. Your Swimming Pool.</p>
+        <div class="footer-social">
+          <a href="https://www.instagram.com/alluremodularswimmingpools/" target="_blank" rel="noopener noreferrer" aria-label="Allure Swimming Pools on Instagram (opens in a new tab)">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.25" fill="currentColor"/></svg>
+          </a>
+          <a href="https://www.linkedin.com/company/allure-modular-swimming-pools" target="_blank" rel="noopener noreferrer" aria-label="Allure Swimming Pools on LinkedIn (opens in a new tab)">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M5.1 3.2a2.15 2.15 0 1 1 0 4.3 2.15 2.15 0 0 1 0-4.3zM3.25 9.2h3.7V21h-3.7zM9.3 9.2h3.55v1.62h.05c.5-.94 1.71-1.93 3.52-1.93 3.76 0 4.45 2.47 4.45 5.69V21h-3.7v-5.73c0-1.37-.03-3.13-1.9-3.13-1.91 0-2.2 1.49-2.2 3.03V21H9.3z"/></svg>
+          </a>
+          <a href="https://www.facebook.com/profile.php?id=61596552727827" target="_blank" rel="noopener noreferrer" aria-label="Allure Swimming Pools on Facebook (opens in a new tab)">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M13.6 21.5v-8.2h2.75l.42-3.2H13.6V8.05c0-.93.26-1.56 1.59-1.56h1.7V3.63c-.3-.04-1.3-.13-2.47-.13-2.45 0-4.12 1.5-4.12 4.24v2.36H7.53v3.2h2.77v8.2z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-nav-col">
+        <h3>Services</h3>
+        <ul>
+          <li><a href="/#pool-types">Pool Types</a></li>
+          <li><a href="/#maintenance">Maintenance</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-nav-col">
+        <h3>Company</h3>
+        <ul>
+          <li><a href="/#who-we-serve">Problem Statement</a></li>
+          <li><a href="/#cost-factors">Cost Factors</a></li>
+          <li><a href="/#why-allure">Why Choose Allure</a></li>
+          <li><a href="/pseo-pages/">Guides</a></li>
+          <li><a href="/#faq">FAQ</a></li>
+          <li><a href="/#enquiry-form">Request a Free Consultation</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-contact-col">
+        <h3>Contact</h3>
+        <ul class="footer-contact-list">
+          <li><a class="footer-contact-item" href="https://wa.me/919156258527?text=Hello%2C%20I%27m%20interested%20in%20a%20swimming%20pool." target="_blank" rel="noopener noreferrer">
+            <span class="footer-contact-icon" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a9.9 9.9 0 0 0-8.5 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.7-6.1c-.3-.1-1.5-.8-1.8-.9-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.6.1a6.8 6.8 0 0 1-3.4-3c-.2-.4.2-.4.6-1.2.1-.2 0-.3 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3c-.2.3-.9.9-.9 2.2s1 2.5 1.1 2.7c.1.2 1.9 3 4.7 4.1 1.7.7 2.4.8 3.3.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.3z"/></svg></span>
+            <span class="footer-contact-link">WhatsApp us</span>
+          </a></li>
+          <li><a class="footer-contact-item" href="/#enquiry-form">
+            <span class="footer-contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span>
+            <span class="footer-contact-link">Send an enquiry</span>
+          </a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-copy">
+        &copy; <span id="footer-year">2026</span> Allure Swimming Pools. All rights reserved.<br>
+        Allure Modular Pool Guides &ndash; by <a href="https://allureswimmingpools.com/">Allure Modular Swimming Pools</a>
+      </p>
+      <a href="/#enquiry-form" class="footer-cta-link">Request a Free Consultation &rarr;</a>
+    </div>
+  </div>
+
+  <a class="wa-float" href="https://wa.me/919156258527?text=Hello%2C%20I%27m%20interested%20in%20a%20swimming%20pool." target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a9.9 9.9 0 0 0-8.5 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.7-6.1c-.3-.1-1.5-.8-1.8-.9-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.6.1a6.8 6.8 0 0 1-3.4-3c-.2-.4.2-.4.6-1.2.1-.2 0-.3 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3c-.2.3-.9.9-.9 2.2s1 2.5 1.1 2.7c.1.2 1.9 3 4.7 4.1 1.7.7 2.4.8 3.3.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.3z"/></svg><span>WhatsApp us</span></a>
+
+  <script>
+    (function () {
+      try {
+        var yearEl = document.getElementById('footer-year');
+        if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+        // Smooth scroll for footer anchor links
+        document.querySelectorAll('#footer a[href^="#"], #footer a[href^="/#"]').forEach(function (a) {
+          a.addEventListener('click', function (e) {
+            var href = a.getAttribute('href');
+            var hashIdx = href.indexOf('#');
+            var target = hashIdx === -1 ? null : document.getElementById(href.slice(hashIdx + 1));
+            if (target) {
+              e.preventDefault();
+              target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+          });
+        });
+      } catch (e) {}
+    })();
+  </script>
+</footer>
+<!-- lpb-footer:end -->
 </body>
 </html>

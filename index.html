@@ -1618,6 +1618,8 @@ Rooftop swimming pool construction.
       min-height: 110px;
     }
 
+    .form-extra { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
     .form-submit-row {
       margin-top: 8px;
     }
@@ -1638,6 +1640,8 @@ Rooftop swimming pool construction.
       display: none;
     }
 
+    #form-status a { color: inherit; font-weight: 700; text-decoration: underline; }
+
     #form-status.success {
       background: rgba(53,184,196,0.1);
       color: #0e7a82;
@@ -1651,37 +1655,6 @@ Rooftop swimming pool construction.
       border: 1px solid rgba(220,38,38,0.2);
       display: block;
     }
-
-    .contact-details-block {
-      margin-top: 32px;
-      padding: 22px 24px;
-      background: var(--brand-panel);
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--brand-border);
-    }
-
-    .contact-details-block h4 {
-      font-size: 0.88rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--brand-accent);
-      margin-bottom: 12px;
-    }
-
-    .contact-detail-line {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 0.9rem;
-      color: var(--text-secondary);
-    }
-
-    .contact-detail-line a {
-      color: var(--brand-accent);
-      transition: color 0.2s;
-    }
-
-    .contact-detail-line a:hover { color: var(--brand-accent-2); }
 
     @media (max-width: 860px) {
       .form-layout { grid-template-columns: 1fr; gap: 40px; }
@@ -1845,6 +1818,9 @@ Rooftop swimming pool construction.
 <!-- lpb-header:start — edit partials/header.html, not this block -->
 <nav id="nav">
   <style>
+    html {
+      scroll-padding-top: 76px;
+    }
     #nav {
       position: fixed;
       top: 0;
@@ -2054,20 +2030,21 @@ Rooftop swimming pool construction.
 
   <div class="nav-inner">
     <a href="/" class="nav-logo" aria-label="Allure Swimming Pools home">
-      <img src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/allure-swimming-pools.png" alt="Allure Swimming Pools logo" width="443" height="308" style="width:auto;object-fit:contain;display:block" loading="lazy">
+      <img src="/assets/allure-logo.png" alt="Allure Swimming Pools logo" width="443" height="308" style="width:auto;object-fit:contain;display:block" decoding="async">
     </a>
 
     <ul class="nav-links" role="list">
-      <li><a href="#who-we-serve">Problem Statement</a></li>
-      <li><a href="#pool-types">Pool Types</a></li>
-      <li><a href="#cost-factors">Cost Factors</a></li>
-      <li><a href="#maintenance">Maintenance</a></li>
-      <li><a href="#why-allure">Why Choose Allure</a></li>
-      <li><a href="#gallery">Gallery</a></li>
-      <li><a href="#faq">FAQ</a></li>
+      <li><a href="/#who-we-serve">Problem Statement</a></li>
+      <li><a href="/#pool-types">Pool Types</a></li>
+      <li><a href="/#cost-factors">Cost Factors</a></li>
+      <li><a href="/#maintenance">Maintenance</a></li>
+      <li><a href="/#why-allure">Why Choose Allure</a></li>
+      <li><a href="/#gallery">Gallery</a></li>
+      <li><a href="/pseo-pages/">Guides</a></li>
+      <li><a href="/#faq">FAQ</a></li>
     </ul>
 
-    <a href="#enquiry-form" class="nav-cta">Request a Free Consultation</a>
+    <a href="/#enquiry-form" class="nav-cta">Request a Free Consultation</a>
 
     <button class="nav-hamburger" aria-label="Toggle navigation menu" aria-expanded="false" id="nav-hamburger-btn">
       <span></span>
@@ -2077,14 +2054,15 @@ Rooftop swimming pool construction.
   </div>
 
   <div class="nav-mobile-panel" id="nav-mobile-panel" role="dialog" aria-label="Mobile navigation">
-    <a href="#who-we-serve">Problem Statement</a>
-    <a href="#pool-types">Pool Types</a>
-    <a href="#cost-factors">Cost Factors</a>
-    <a href="#maintenance">Maintenance</a>
-    <a href="#why-allure">Why Choose Allure</a>
-    <a href="#gallery">Gallery</a>
-    <a href="#faq">FAQ</a>
-    <a href="#enquiry-form" class="nav-mobile-cta">Request a Free Consultation</a>
+    <a href="/#who-we-serve">Problem Statement</a>
+    <a href="/#pool-types">Pool Types</a>
+    <a href="/#cost-factors">Cost Factors</a>
+    <a href="/#maintenance">Maintenance</a>
+    <a href="/#why-allure">Why Choose Allure</a>
+    <a href="/#gallery">Gallery</a>
+    <a href="/pseo-pages/">Guides</a>
+    <a href="/#faq">FAQ</a>
+    <a href="/#enquiry-form" class="nav-mobile-cta">Request a Free Consultation</a>
   </div>
 
   <script>
@@ -2132,8 +2110,9 @@ Rooftop swimming pool construction.
         var sections = [];
         navLinks.forEach(function (link) {
           var href = link.getAttribute('href');
-          if (href && href.startsWith('#')) {
-            var el = document.querySelector(href);
+          var hashIdx = href ? href.indexOf('#') : -1;
+          if (hashIdx !== -1) {
+            var el = document.getElementById(href.slice(hashIdx + 1));
             if (el) sections.push({ link: link, el: el });
           }
         });
@@ -2154,9 +2133,11 @@ Rooftop swimming pool construction.
         }
 
         // Smooth scroll for all anchor links in nav
-        document.querySelectorAll('#nav a[href^="#"]').forEach(function (a) {
+        document.querySelectorAll('#nav a[href^="#"], #nav a[href^="/#"]').forEach(function (a) {
           a.addEventListener('click', function (e) {
-            var target = document.querySelector(a.getAttribute('href'));
+            var href = a.getAttribute('href');
+            var hashIdx = href.indexOf('#');
+            var target = hashIdx === -1 ? null : document.getElementById(href.slice(hashIdx + 1));
             if (target) {
               e.preventDefault();
               target.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -2772,14 +2753,6 @@ Rooftop swimming pool construction.
             <h2 id="form-heading">Let’s Build Your Dream Swimming Pool</h2>
             <p>Planning a swimming pool for your home, villa, hotel, resort, or commercial property? Share your project requirements with Allure Swimming Pools. Our team can help you explore suitable design options and discuss the next steps for your project.</p>
 
-
-            <!-- <div class="contact-details-block">
-              <h4>Direct Contact</h4>
-              <div class="contact-detail-line">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-                <a href="mailto:marketing@allureswimmingpools.com">marketing@allureswimmingpools.com</a>
-              </div>
-            </div> -->
           </div>
 
           <div class="contact-form-wrap reveal reveal-delay-2">
@@ -2790,43 +2763,21 @@ Rooftop swimming pool construction.
                   <input type="text" id="f-name" name="name" required autocomplete="name">
                 </div>
                 <div class="field-group">
-                  <label for="f-phone">Phone Number</label>
-                  <input type="tel" id="f-phone" name="phone" placeholder="+91 00000 00000" autocomplete="tel">
-                </div>
-                <div class="field-group">
-                  <label for="f-email">Email Address *</label>
-                  <input type="email" id="f-email" name="email" required placeholder="your@email.com" autocomplete="email">
-                </div>
-                <div class="field-group">
-                  <label for="f-location">Project Location</label>
-                  <input type="text" id="f-location" name="location">
-                </div>
-                <div class="field-group">
-                  <label for="f-property">Property Type</label>
-                  <select id="f-property" name="property_type">
-                    <option value="">Select</option>
-                    <option>Residential</option>
-                    <option>Commercial</option>
-                    <option>Hotel or Resort</option>
-                    <option>Other</option>
-                  </select>
-                </div>
-                <div class="field-group">
-                  <label for="f-pooltype">Swimming Pool Type</label>
-                  <input type="text" id="f-pooltype" name="pool_type">
-                </div>
-                <div class="field-group">
-                  <label for="f-size">Approximate Pool Size</label>
-                  <input type="text" id="f-size" name="pool_size">
-                </div>
-                <div class="field-group">
-                  <label for="f-budget">Project Budget</label>
-                  <input type="text" id="f-budget" name="budget">
+                  <label for="f-phone">Phone / WhatsApp Number *</label>
+                  <input type="tel" id="f-phone" name="phone" required placeholder="+91 00000 00000" autocomplete="tel">
                 </div>
                 <div class="field-group full">
-                  <label for="f-message">Project Requirements *</label>
-                  <textarea id="f-message" name="message" required></textarea>
+                  <label for="f-city">City *</label>
+                  <input type="text" id="f-city" name="city" required autocomplete="address-level2">
                 </div>
+                <div class="field-group full">
+                  <label for="f-message">Message (optional)</label>
+                  <textarea id="f-message" name="message"></textarea>
+                </div>
+              </div>
+              <div class="form-extra" aria-hidden="true">
+                <label for="f-website">Leave this field empty</label>
+                <input type="text" id="f-website" name="website" tabindex="-1" autocomplete="off">
               </div>
               <div class="form-submit-row">
                 <button type="submit" class="btn btn-primary" id="submitBtn">Get My Swimming Pool Consultation</button>
@@ -3169,90 +3120,94 @@ Rooftop swimming pool construction.
     })();
   </script>
 
-  <!-- Contact form script — isolated per OPERATING MODE -->
+  <!-- Contact form script -->
   <script>
     (function () {
       'use strict';
 
-      var PROJECT_ID = "allure-swimming-pools";
+      var PROJECT_ID = 'allure-swimming-pools';
+      var LEADS_URL = 'https://studio.forgegrowth.agency/api/leads';
+      var TIMEOUT_MS = 15000;
+      var WHATSAPP_URL = 'https://wa.me/919156258527?text=Hello%2C%20I%27m%20interested%20in%20a%20swimming%20pool.';
 
       var form = document.getElementById('contactForm');
       var statusEl = document.getElementById('form-status');
       var submitBtn = document.getElementById('submitBtn');
-
       if (!form || !statusEl || !submitBtn) return;
+      var buttonText = submitBtn.textContent;
+
+      function value(id) { return document.getElementById(id).value.trim(); }
+      function show(kind, text) {
+        statusEl.className = kind;
+        statusEl.textContent = text;
+        statusEl.style.display = kind ? 'block' : 'none';
+      }
+      function showSuccess() {
+        show('success', 'Thank you for your enquiry. The Allure Swimming Pools team will be in touch shortly to discuss your project.');
+        form.reset();
+      }
+      function showFailure() {
+        show('error', 'We could not send your enquiry right now. Please ');
+        var link = document.createElement('a');
+        link.href = WHATSAPP_URL;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.textContent = 'message us on WhatsApp';
+        statusEl.appendChild(link);
+        statusEl.appendChild(document.createTextNode('.'));
+      }
 
       form.addEventListener('submit', function (e) {
         e.preventDefault();
+        if (submitBtn.disabled) return;
 
-        var nameEl = document.getElementById('f-name');
-        var emailEl = document.getElementById('f-email');
-        var phoneEl = document.getElementById('f-phone');
-        var messageEl = document.getElementById('f-message');
+        var name = value('f-name');
+        var phone = value('f-phone');
+        var city = value('f-city');
+        var message = value('f-message');
 
-        if (!nameEl || !emailEl || !messageEl) return;
+        // The hidden field is only ever filled in by bots: send nothing, count nothing.
+        if (value('f-website')) { showSuccess(); return; }
 
-        var name = nameEl.value.trim();
-        var email = emailEl.value.trim();
-        var phone = phoneEl ? phoneEl.value.trim() : '';
-        var message = messageEl.value.trim();
-        // extra PDF fields ride along in message; the lead API only takes name/email/phone/company/message
-        var extras = [['Project Location', 'f-location'], ['Property Type', 'f-property'], ['Swimming Pool Type', 'f-pooltype'], ['Approximate Pool Size', 'f-size'], ['Project Budget', 'f-budget']]
-          .map(function (f) { var el = document.getElementById(f[1]); var v = el ? el.value.trim() : ''; return v ? f[0] + ': ' + v : ''; })
-          .filter(Boolean);
-        var fullMessage = extras.length ? message + '\n\n' + extras.join('\n') : message;
-
-        if (!name || !email || !message) {
-          statusEl.className = 'error';
-          statusEl.textContent = 'Please fill in your name, email, and requirements before submitting.';
+        if (!name || !city || !/^\d{10,15}$/.test(phone.replace(/[\s+\-]/g, ''))) {
+          show('error', 'Please fill in your name, phone number and city.');
           return;
         }
 
         submitBtn.disabled = true;
         submitBtn.textContent = 'Sending...';
-        statusEl.className = '';
-        statusEl.textContent = '';
-        statusEl.style.display = 'none';
+        show('', '');
 
-        fetch('https://studio.forgegrowth.agency/api/leads', {
+        var controller = new AbortController();
+        var timer = setTimeout(function () { controller.abort(); }, TIMEOUT_MS);
+
+        fetch(LEADS_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
+          signal: controller.signal,
           body: JSON.stringify({
             projectId: PROJECT_ID,
             name: name,
-            email: email,
+            email: '',
             phone: phone,
             company: '',
-            message: fullMessage
+            message: 'City: ' + city + (message ? '\n\n' + message : '')
           })
         })
         .then(function (res) {
-          return res.json().then(function (data) {
-            return { ok: res.ok, status: res.status, data: data };
-          });
-        })
-        .then(function (result) {
-          if (result.ok) {
-            statusEl.className = 'success';
-            statusEl.textContent = 'Thank you for your enquiry. The Allure Swimming Pools team will be in touch shortly to discuss your project.';
-            form.reset();
-          } else {
-            var msg = (result.data && result.data.error) ? result.data.error : 'Something went wrong. Please try again or email us directly at marketing@allureswimmingpools.com.';
-            statusEl.className = 'error';
-            statusEl.textContent = msg;
+          if (!res.ok) throw new Error('not accepted');
+          showSuccess();
+          if (typeof window.gtag === 'function') {
+            window.gtag('event', 'generate_lead', { form_id: 'enquiry_form', page_path: location.pathname });
           }
         })
-        .catch(function () {
-          statusEl.className = 'error';
-          statusEl.textContent = 'We could not send your message right now. Please email us directly at marketing@allureswimmingpools.com.';
-        })
-        .finally(function () {
+        .catch(showFailure)
+        .then(function () {
+          clearTimeout(timer);
           submitBtn.disabled = false;
-          submitBtn.textContent = 'Get My Swimming Pool Consultation';
-          statusEl.style.display = 'block';
+          submitBtn.textContent = buttonText;
         });
       });
-
     })();
   </script><!-- lpb-footer:start — edit partials/footer.html, not this block -->
 <footer id="footer">
@@ -3350,15 +3305,17 @@ Rooftop swimming pool construction.
     }
     #footer .footer-nav-col ul li a:hover,
     #footer .footer-nav-col ul li a:focus-visible,
-    #footer .footer-contact-link:hover,
-    #footer .footer-contact-link:focus-visible {
+    #footer .footer-contact-item:hover .footer-contact-link,
+    #footer .footer-contact-item:focus-visible .footer-contact-link {
       color: var(--brand-accent, #123b5d);
       text-decoration-line: underline;
       text-decoration-color: var(--brand-accent-2, #35b8c4);
     }
+    #footer .footer-contact-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.9rem; }
     #footer .footer-contact-item {
       display: flex;
-      align-items: flex-start;
+      align-items: center;
+      text-decoration: none;
       gap: 0.75rem;
     }
     #footer .footer-contact-icon {
@@ -3377,19 +3334,37 @@ Rooftop swimming pool construction.
       width: 16px;
       height: 16px;
     }
-    #footer .footer-contact-text {
+    #footer .footer-social {
       display: flex;
-      flex-direction: column;
-      gap: 0.15rem;
-      min-width: 0;
+      gap: 0.75rem;
     }
-    #footer .footer-contact-label {
-      font-size: 0.75rem;
-      font-weight: 600;
+    #footer .footer-social a {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--brand-accent, #123b5d);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(18,59,93,0.18);
+      transition: background 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    #footer .footer-social svg {
+      width: 18px;
+      height: 18px;
+    }
+    #footer .footer-social a:hover,
+    #footer .footer-social a:focus-visible {
+      background: var(--brand-accent-2, #35b8c4);
       color: var(--brand-accent, #123b5d);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 18px rgba(53,184,196,0.35);
     }
-    #footer .footer-contact-link {
-      overflow-wrap: anywhere;
+    @media (prefers-reduced-motion: reduce) {
+      #footer .footer-social a { transition: none; }
+      #footer .footer-social a:hover,
+      #footer .footer-social a:focus-visible { transform: none; }
     }
     #footer .footer-bottom {
       display: flex;
@@ -3405,6 +3380,7 @@ Rooftop swimming pool construction.
       color: var(--text-secondary, #4a5568);
       line-height: 1.5;
     }
+    #footer .footer-copy a { color: var(--brand-accent, #123b5d); text-decoration: underline; text-underline-offset: 3px; }
     #footer .footer-cta-link {
       display: inline-flex;
       align-items: center;
@@ -3469,51 +3445,67 @@ Rooftop swimming pool construction.
     <div class="footer-top">
       <div class="footer-brand">
         <a href="/" class="footer-brand-logo" aria-label="Allure Swimming Pools home">
-          <img src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/allure-swimming-pools.png" alt="Allure Swimming Pools logo" width="443" height="308" style="width:auto;object-fit:contain;display:block" loading="lazy">
+          <img src="/assets/allure-logo.png" alt="Allure Swimming Pools logo" width="443" height="308" style="width:auto;object-fit:contain;display:block" loading="lazy">
         </a>
         <p class="footer-brand-desc">Your Vision. Your Space. Your Swimming Pool.</p>
+        <div class="footer-social">
+          <a href="https://www.instagram.com/alluremodularswimmingpools/" target="_blank" rel="noopener noreferrer" aria-label="Allure Swimming Pools on Instagram (opens in a new tab)">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.25" fill="currentColor"/></svg>
+          </a>
+          <a href="https://www.linkedin.com/company/allure-modular-swimming-pools" target="_blank" rel="noopener noreferrer" aria-label="Allure Swimming Pools on LinkedIn (opens in a new tab)">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M5.1 3.2a2.15 2.15 0 1 1 0 4.3 2.15 2.15 0 0 1 0-4.3zM3.25 9.2h3.7V21h-3.7zM9.3 9.2h3.55v1.62h.05c.5-.94 1.71-1.93 3.52-1.93 3.76 0 4.45 2.47 4.45 5.69V21h-3.7v-5.73c0-1.37-.03-3.13-1.9-3.13-1.91 0-2.2 1.49-2.2 3.03V21H9.3z"/></svg>
+          </a>
+          <a href="https://www.facebook.com/profile.php?id=61596552727827" target="_blank" rel="noopener noreferrer" aria-label="Allure Swimming Pools on Facebook (opens in a new tab)">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M13.6 21.5v-8.2h2.75l.42-3.2H13.6V8.05c0-.93.26-1.56 1.59-1.56h1.7V3.63c-.3-.04-1.3-.13-2.47-.13-2.45 0-4.12 1.5-4.12 4.24v2.36H7.53v3.2h2.77v8.2z"/></svg>
+          </a>
+        </div>
       </div>
 
       <div class="footer-nav-col">
         <h3>Services</h3>
         <ul>
-          <li><a href="#pool-types">Pool Types</a></li>
-          <li><a href="#maintenance">Maintenance</a></li>
+          <li><a href="/#pool-types">Pool Types</a></li>
+          <li><a href="/#maintenance">Maintenance</a></li>
         </ul>
       </div>
 
       <div class="footer-nav-col">
         <h3>Company</h3>
         <ul>
-          <li><a href="#who-we-serve">Problem Statement</a></li>
-          <li><a href="#cost-factors">Cost Factors</a></li>
-          <li><a href="#why-allure">Why Choose Allure</a></li>
-          <li><a href="#faq">FAQ</a></li>
-          <li><a href="#enquiry-form">Request a Free Consultation</a></li>
+          <li><a href="/#who-we-serve">Problem Statement</a></li>
+          <li><a href="/#cost-factors">Cost Factors</a></li>
+          <li><a href="/#why-allure">Why Choose Allure</a></li>
+          <li><a href="/pseo-pages/">Guides</a></li>
+          <li><a href="/#faq">FAQ</a></li>
+          <li><a href="/#enquiry-form">Request a Free Consultation</a></li>
         </ul>
       </div>
 
       <div class="footer-contact-col">
         <h3>Contact</h3>
-        <div class="footer-contact-item">
-          <span class="footer-contact-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-          </span>
-          <span class="footer-contact-text">
-            <span class="footer-contact-label">Email</span>
-            <a class="footer-contact-link" href="mailto:marketing@allureswimmingpools.com">marketing@allureswimmingpools.com</a>
-          </span>
-        </div>
+        <ul class="footer-contact-list">
+          <li><a class="footer-contact-item" href="https://wa.me/919156258527?text=Hello%2C%20I%27m%20interested%20in%20a%20swimming%20pool." target="_blank" rel="noopener noreferrer">
+            <span class="footer-contact-icon" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a9.9 9.9 0 0 0-8.5 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.7-6.1c-.3-.1-1.5-.8-1.8-.9-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.6.1a6.8 6.8 0 0 1-3.4-3c-.2-.4.2-.4.6-1.2.1-.2 0-.3 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3c-.2.3-.9.9-.9 2.2s1 2.5 1.1 2.7c.1.2 1.9 3 4.7 4.1 1.7.7 2.4.8 3.3.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.3z"/></svg></span>
+            <span class="footer-contact-link">WhatsApp us</span>
+          </a></li>
+          <li><a class="footer-contact-item" href="/#enquiry-form">
+            <span class="footer-contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span>
+            <span class="footer-contact-link">Send an enquiry</span>
+          </a></li>
+        </ul>
       </div>
     </div>
 
     <div class="footer-bottom">
       <p class="footer-copy">
-        &copy; <span id="footer-year"></span> Allure Swimming Pools. All rights reserved.
+        &copy; <span id="footer-year">2026</span> Allure Swimming Pools. All rights reserved.<br>
+        Allure Modular Pool Guides &ndash; by <a href="https://allureswimmingpools.com/">Allure Modular Swimming Pools</a>
       </p>
-      <a href="#enquiry-form" class="footer-cta-link">Request a Free Consultation &rarr;</a>
+      <a href="/#enquiry-form" class="footer-cta-link">Request a Free Consultation &rarr;</a>
     </div>
   </div>
+
+  <a class="wa-float" href="https://wa.me/919156258527?text=Hello%2C%20I%27m%20interested%20in%20a%20swimming%20pool." target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a9.9 9.9 0 0 0-8.5 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.7-6.1c-.3-.1-1.5-.8-1.8-.9-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.6.1a6.8 6.8 0 0 1-3.4-3c-.2-.4.2-.4.6-1.2.1-.2 0-.3 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3c-.2.3-.9.9-.9 2.2s1 2.5 1.1 2.7c.1.2 1.9 3 4.7 4.1 1.7.7 2.4.8 3.3.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.3z"/></svg><span>WhatsApp us</span></a>
 
   <script>
     (function () {
@@ -3522,9 +3514,11 @@ Rooftop swimming pool construction.
         if (yearEl) yearEl.textContent = new Date().getFullYear();
 
         // Smooth scroll for footer anchor links
-        document.querySelectorAll('#footer a[href^="#"]').forEach(function (a) {
+        document.querySelectorAll('#footer a[href^="#"], #footer a[href^="/#"]').forEach(function (a) {
           a.addEventListener('click', function (e) {
-            var target = document.querySelector(a.getAttribute('href'));
+            var href = a.getAttribute('href');
+            var hashIdx = href.indexOf('#');
+            var target = hashIdx === -1 ? null : document.getElementById(href.slice(hashIdx + 1));
             if (target) {
               e.preventDefault();
               target.scrollIntoView({ behavior: 'smooth', block: 'start' });
